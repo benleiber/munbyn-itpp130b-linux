@@ -288,3 +288,17 @@ Physical result: not applicable; text --out is software-only.
 Artifacts: artifacts/raw/87-test-004-r1-text-out-analysis.txt
 Notes: Generated payload matches the known-good 124-byte text TSPL payload used by TEST-003.
 ```
+
+## TEST-005
+
+```text
+ID: TEST-005
+Status: pass
+What is being tested: v0.1.0 CLI can generate a text TSPL payload and send it directly to the Linux usblp device.
+Exact command: munbyn-itpp130b text --text "ITPP130B TSPL" --device /dev/usb/lp0
+Software output:
+  sent 124 bytes to /dev/usb/lp0
+Physical result: printed
+Artifacts: artifacts/raw/88-test-005-text-device.txt
+Notes: User confirmed physical printed output. This validates the v0.1.0 text-to-device CLI path end to end.
+```
