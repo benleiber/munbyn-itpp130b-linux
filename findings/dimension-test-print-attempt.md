@@ -72,10 +72,24 @@ Command result:
 1 file(s) copied.
 ```
 
+Observed physical result:
+
+```text
+Nothing printed.
+```
+
+Follow-up queue check:
+
+```text
+PrinterStatus: Normal
+JobCount: 0
+No visible stuck print jobs.
+```
+
 Artifact:
 
 ```text
 artifacts/raw/61-dimension-test-windows-share-attempt.txt
 ```
 
-Interpretation: the Windows share accepted the raw payload. Physical print output still requires human visual confirmation.
+Interpretation: the Windows share/spooler accepted the raw payload, but that is not evidence that the physical printer received or understood it. This fallback did not produce output and should not be counted as a successful print.
