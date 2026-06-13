@@ -29,12 +29,26 @@ Notes:
 
 ```text
 ID: ATTEMPT-001
-Status: pending
+Status: did nothing
 What is being tested: Official Windows MUNBYN driver can produce physical output.
 Payload: Normal Windows 4x6 document with large text "WINDOWS DRIVER TEST".
 Transport path: Windows print dialog -> official Munbyn ITPP130 driver -> USB printer.
 Single human action: Print one 4x6 label with large text "WINDOWS DRIVER TEST" through the installed MUNBYN printer/driver.
-Observed physical result: pending user report
+Observed physical result: no print / did nothing
 Artifacts: docs/usbpcap-known-good-print-plan.md
 Notes: Do not use USBPcap, raw copy, Linux, CUPS, or TSPL replay for this attempt.
+```
+
+## ATTEMPT-002
+
+```text
+ID: ATTEMPT-002
+Status: pending
+What is being tested: Windows printer properties/test-page path can produce physical output through the official MUNBYN driver.
+Payload: Windows printer test page or driver-maintenance test page, whichever the installed printer properties expose.
+Transport path: Windows printer properties -> official Munbyn ITPP130 driver -> USB printer.
+Single human action: Use Windows printer properties for the MUNBYN printer and click Print Test Page, or the closest built-in driver test/maintenance print action.
+Observed physical result: pending user report
+Artifacts: pending
+Notes: Still do not use USBPcap, raw copy, Linux, CUPS, or TSPL replay for this attempt.
 ```
