@@ -257,3 +257,18 @@ Physical result: printed
 Artifacts: artifacts/raw/85-test-003-send-known-good.txt
 Notes: This used the same known-good TSPL text payload previously printed by ATTEMPT-012. User confirmed physical printed output.
 ```
+
+## TEST-004
+
+```text
+ID: TEST-004
+Status: fail
+What is being tested: v0.1.0 CLI can generate a text TSPL payload to /tmp/itpp130b-cli-test.tspl for inspection.
+Exact command attempted: munbyn-itpp130b text --text "ITPP130B TSPL" --out /tmp/itpp130b-cli-test.tspl
+Software output:
+  usage: munbyn-itpp130b [-h] {generate,print,send,text,black-rect,identify,status} ...
+  munbyn-itpp130b: error: unrecognized arguments: TSPL
+Physical result: not applicable; text --out is software-only.
+Artifacts: artifacts/raw/86-test-004-text-out-analysis.txt
+Notes: Failure was caused by the SSH validation wrapper dropping quotes around the text argument. This is a test harness quoting failure, not a v0.1.0 feature failure. Retest required.
+```
