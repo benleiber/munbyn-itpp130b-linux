@@ -88,3 +88,45 @@ Observed physical result: no print / did nothing
 Artifacts: artifacts/raw/63-attempt-004-gdi-print-script.ps1, artifacts/raw/64-attempt-004-gdi-status.txt, artifacts/raw/65-attempt-004-gdi-followup-status.txt
 Notes: This is not raw TSPL. Codex initiated this attempt through the Windows printer driver. Windows created job ID 5, then the queue cleared. This is not success without physical output.
 ```
+
+## ATTEMPT-005
+
+```text
+ID: ATTEMPT-005
+Status: inconclusive
+What is being tested: Remote Windows print host can print from its local Munbyn ITPP130 queue, bypassing this machine's shared-printer connection.
+Payload: Windows driver test page invoked on remote host 192.168.68.67.
+Transport path: PrintUIEntry remote host command -> Munbyn ITPP130 local queue on 192.168.68.67 -> USB001 -> printer.
+Single human action: Observe the physical printer only.
+Observed physical result: no physical result requested; command hung before creating a remote print job
+Artifacts: artifacts/raw/67-attempt-005-remote-printui-status.txt
+Notes: Codex initiated remote PrintUIEntry. The command hung locally, no remote job appeared, and the local rundll32 process was terminated. Do not count this as a print attempt success or failure at the printer.
+```
+
+## ATTEMPT-006
+
+```text
+ID: ATTEMPT-006
+Status: inconclusive
+What is being tested: Remote Windows print host can print from its local Munbyn ITPP130 queue through Win32_Printer.PrintTestPage.
+Payload: Windows printer test page generated on remote host 192.168.68.67.
+Transport path: WMI/CIM Win32_Printer.PrintTestPage on remote host -> Munbyn ITPP130 local queue -> USB001 -> printer.
+Single human action: Observe the physical printer only.
+Observed physical result: no physical result requested; CIM/WinRM failed before invoking the print method
+Artifacts: artifacts/raw/68-attempt-006-remote-wmi-testpage-status.txt
+Notes: Get-CimInstance failed because WinRM TrustedHosts/HTTPS is not configured for 192.168.68.67.
+```
+
+## ATTEMPT-007
+
+```text
+ID: ATTEMPT-007
+Status: inconclusive
+What is being tested: Remote Windows print host can print from its local Munbyn ITPP130 queue through DCOM WMI Win32_Printer.PrintTestPage.
+Payload: Windows printer test page generated on remote host 192.168.68.67.
+Transport path: DCOM WMI Get-WmiObject/PrintTestPage on remote host -> Munbyn ITPP130 local queue -> USB001 -> printer.
+Single human action: Observe the physical printer only.
+Observed physical result: no physical result requested; DCOM WMI access was denied before invoking the print method
+Artifacts: artifacts/raw/69-attempt-007-remote-dcom-wmi-testpage-status.txt
+Notes: Get-WmiObject failed with Access is denied. This did not create a remote print job.
+```

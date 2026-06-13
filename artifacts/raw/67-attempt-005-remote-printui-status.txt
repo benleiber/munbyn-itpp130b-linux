@@ -1,0 +1,22 @@
+﻿# ATTEMPT-005 remote host PrintUIEntry test
+2026-06-13T11:18:54.6828715-07:00
+
+Before remote printer state:
+
+
+
+Name          : Munbyn ITPP130
+ShareName     : Munbyn
+DriverName    : Munbyn ITPP130
+PortName      : USB001
+PrinterStatus : Normal
+JobCount      : 0
+Shared        : True
+Type          : Local
+
+
+
+
+Command:
+
+rundll32 printui.dll,PrintUIEntry /k /c\\192.168.68.67 /n "Munbyn ITPP130"

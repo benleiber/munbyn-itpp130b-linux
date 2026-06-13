@@ -1,0 +1,40 @@
+﻿# ATTEMPT-006 remote Win32_Printer.PrintTestPage
+2026-06-13T11:20:44.7916016-07:00
+
+Before remote printer state:
+
+
+
+Name          : Munbyn ITPP130
+ShareName     : Munbyn
+DriverName    : Munbyn ITPP130
+PortName      : USB001
+PrinterStatus : Normal
+JobCount      : 0
+Shared        : True
+Type          : Local
+
+
+
+
+WMI PrintTestPage result:
+
+
+After 12s remote printer state:
+
+
+
+Name          : Munbyn ITPP130
+ShareName     : Munbyn
+DriverName    : Munbyn ITPP130
+PortName      : USB001
+PrinterStatus : Normal
+JobCount      : 0
+Shared        : True
+Type          : Local
+
+
+
+
+Remote print jobs:
+
