@@ -45,7 +45,7 @@ def raster_from_pillow(path: str | Path, threshold: int = 128, invert: bool = Fa
 
     image = Image.open(path).convert("L")
     width, height = image.size
-    pixels = list(image.getdata())
+    pixels = image.tobytes()
     width_bytes = (width + 7) // 8
     raster = bytearray(width_bytes * height)
     for y in range(height):
