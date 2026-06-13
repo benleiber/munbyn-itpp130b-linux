@@ -272,3 +272,19 @@ Physical result: not applicable; text --out is software-only.
 Artifacts: artifacts/raw/86-test-004-text-out-analysis.txt
 Notes: Failure was caused by the SSH validation wrapper dropping quotes around the text argument. This is a test harness quoting failure, not a v0.1.0 feature failure. Retest required.
 ```
+
+## TEST-004-R1
+
+```text
+ID: TEST-004-R1
+Status: pass
+What is being tested: v0.1.0 CLI can generate a text TSPL payload to /tmp/itpp130b-cli-test.tspl for inspection.
+Exact command: munbyn-itpp130b text --text "ITPP130B TSPL" --out /tmp/itpp130b-cli-test.tspl
+Software output:
+  wrote /tmp/itpp130b-cli-test.tspl (124 bytes)
+  sha256: 76ee8a838d96e1f7edf2425a499907d450a4f76d5fdff712b536d779461751f5
+  commands: SIZE, GAP, DENSITY, SPEED, SET TEAR ON, CLS, TEXT, PRINT 1
+Physical result: not applicable; text --out is software-only.
+Artifacts: artifacts/raw/87-test-004-r1-text-out-analysis.txt
+Notes: Generated payload matches the known-good 124-byte text TSPL payload used by TEST-003.
+```
