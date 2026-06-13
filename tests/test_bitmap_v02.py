@@ -47,6 +47,16 @@ class BitmapV02Tests(unittest.TestCase):
         self.assertEqual(raster.width_bytes, 2)
         self.assertEqual(raster, raster_from_image(FIXTURES / "bitmap-pattern-16x8.png"))
 
+    def test_visible_png_fixture_dimensions_for_physical_test(self) -> None:
+        try:
+            import PIL  # noqa: F401
+        except ModuleNotFoundError:
+            self.skipTest("Pillow optional dependency is not installed")
+        raster = raster_from_image(FIXTURES / "test-008-visible-pattern-240x160.png")
+        self.assertEqual(raster.width_dots, 240)
+        self.assertEqual(raster.height_dots, 160)
+        self.assertEqual(raster.width_bytes, 30)
+
 
 if __name__ == "__main__":
     unittest.main()

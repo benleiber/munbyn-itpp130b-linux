@@ -59,6 +59,18 @@ def png_pattern_pixels(width: int = 16, height: int = 8) -> bytes:
     return bytes(pixels)
 
 
+def visible_png_test_pixels(width: int = 240, height: int = 160) -> bytes:
+    pixels = bytearray()
+    for y in range(height):
+        for x in range(width):
+            border = x < 8 or x >= width - 8 or y < 8 or y >= height - 8
+            diagonal = abs(x - y) < 4 or abs((width - 1 - x) - y) < 4
+            bars = 24 <= y < 48 and (x // 16) % 2 == 0
+            block = 152 <= x < 220 and 96 <= y < 140
+            pixels.append(0 if border or diagonal or bars or block else 255)
+    return bytes(pixels)
+
+
 def border_rows(width: int = 812, height: int = 1218, border: int = 8) -> list[list[bool]]:
     rows: list[list[bool]] = []
     for y in range(height):
@@ -84,6 +96,9 @@ def main() -> int:
 
     png_pixels = png_pattern_pixels()
     write_png_gray(out_dir / "bitmap-pattern-16x8.png", 16, 8, png_pixels)
+
+    visible_png = visible_png_test_pixels()
+    write_png_gray(out_dir / "test-008-visible-pattern-240x160.png", 240, 160, visible_png)
 
     border = border_rows()
     write_p4(out_dir / "border-4x6-203dpi.pbm", 812, 1218, pack_rows(border))
