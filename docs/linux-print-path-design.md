@@ -4,7 +4,9 @@ This design proceeds independently from current USB passthrough availability.
 
 ## Layer 1: TSPL Generator
 
-`tools/tspl.py` generates raw TSPL payloads:
+`src/munbyn_itpp130b/protocol.py` generates raw TSPL payloads through `TSPLGenerator`.
+
+`tools/tspl.py` is now a compatibility wrapper around the package CLI.
 
 - `text`
 - `black-rect`

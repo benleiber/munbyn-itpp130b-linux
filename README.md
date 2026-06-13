@@ -1,6 +1,8 @@
-# MUNBYN ITPP130B Linux Driver Project
+# MUNBYN ITPP130B Linux Driver Toolkit
 
-Research and implementation workspace for printing to the MUNBYN ITPP130B from Linux without a Windows print host.
+Reusable Linux-oriented TSPL toolkit for printing to the MUNBYN ITPP130B without a Windows print host.
+
+The goal is a distributable printer layer that other Linux users, CUPS queues, scripts, or future web apps can call. This repo intentionally does not contain the phone upload web app.
 
 ## Current Status
 
@@ -16,17 +18,44 @@ Research and implementation workspace for printing to the MUNBYN ITPP130B from L
   - `drivers/MunbynWinLatestRender_64.dll` contains TSPL templates including `SIZE`, `GAP`, `BITMAP`, `PRINT`, `DENSITY`, and `SPEED`.
 - Linux USB passthrough currently blocks live printing: the kernel logs `can't set config #1, error -32`, and `/dev/usb/lp0` is not created.
 - Protocol and generator work continue independently from USB access.
+- Current image input support is PBM/PGM. PNG/PDF support is planned as an optional layer so the core package stays reusable.
 
 ## Repository Layout
 
+- `src/munbyn_itpp130b/` - importable Python package.
 - `docs/` - investigation notes and operating procedures.
 - `drivers/` - copied Windows driver files and downloaded vendor installer.
 - `captures/linux/` - raw Linux device captures.
 - `captures/windows/` - reserved for USB traffic captures from known-good Windows prints.
 - `scripts/` - repeatable collection and setup scripts.
-- `tools/` - raw USB and TSPL utilities.
+- `tools/` - compatibility/helper scripts that call the package or analyze captures.
 - `experiments/` - generated test payloads and protocol experiments.
 - `findings/` - concise conclusions and next-action notes.
+- `examples/` - library usage examples.
+- `tests/` - package tests.
+
+See [docs/package-architecture.md](docs/package-architecture.md) and [docs/roadmap.md](docs/roadmap.md).
+
+## Intended Interfaces
+
+CLI:
+
+```bash
+munbyn-itpp130b generate label.pbm --out label.tspl
+munbyn-itpp130b print label.pbm --device /dev/usb/lp0
+munbyn-itpp130b send label.tspl --device /dev/usb/lp0
+munbyn-itpp130b identify
+munbyn-itpp130b status
+```
+
+Python:
+
+```python
+from munbyn_itpp130b import Label, TSPLGenerator, USBTransport
+
+tspl = TSPLGenerator(Label.shipping_4x6()).from_image("label.pbm")
+USBTransport("/dev/usb/lp0").send(tspl)
+```
 
 ## Quick Commands
 
@@ -39,9 +68,9 @@ Collect Linux descriptors from the Debian VM:
 Generate TSPL smoke-test payloads:
 
 ```powershell
-python .\tools\tspl.py text --output experiments\tspl-text.prn --text "ITPP130B TSPL"
-python .\tools\tspl.py black-rect --output experiments\tspl-black-rect.prn
-python .\tools\tspl.py image experiments\fixtures\black-rect.pbm --output experiments\tspl-fixture-image.prn
+python .\tools\tspl.py text --out experiments\tspl-text.prn --text "ITPP130B TSPL"
+python .\tools\tspl.py black-rect --out experiments\tspl-black-rect.prn
+python .\tools\tspl.py generate experiments\fixtures\black-rect.pbm --out experiments\tspl-fixture-image.prn
 ```
 
 Analyze generated or captured TSPL:
@@ -54,6 +83,12 @@ Send a raw payload from the VM once the USB device is configured and `/dev/usb/l
 
 ```bash
 sudo python3 tools/send_raw.py --device /dev/usb/lp0 experiments/tspl-text.prn
+```
+
+Run package tests:
+
+```powershell
+$env:PYTHONPATH='src'; python -m unittest discover -s tests
 ```
 
 ## Immediate Blocker

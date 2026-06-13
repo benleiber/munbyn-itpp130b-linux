@@ -1,0 +1,8 @@
+SIZE 101.6 mm,152.4 mm
+GAP 3 mm,0 mm
+DENSITY 8
+SPEED 4
+SET TEAR ON
+CLS
+BITMAP 0,0,4,16,1,ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ
+PRINT 1

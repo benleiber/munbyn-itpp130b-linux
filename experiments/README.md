@@ -3,9 +3,9 @@
 Generate current TSPL smoke-test payloads with:
 
 ```powershell
-python .\tools\tspl.py text --output experiments\tspl-text.prn --text "ITPP130B TSPL"
-python .\tools\tspl.py black-rect --output experiments\tspl-black-rect.prn
-python .\tools\tspl.py image experiments\fixtures\black-rect.pbm --output experiments\tspl-fixture-image.prn
+python .\tools\tspl.py text --out experiments\tspl-text.prn --text "ITPP130B TSPL"
+python .\tools\tspl.py black-rect --out experiments\tspl-black-rect.prn
+python .\tools\tspl.py generate experiments\fixtures\black-rect.pbm --out experiments\tspl-fixture-image.prn
 ```
 
 Analyze payload structure with:

@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "munbyn-itpp130b"
+version = "0.1.0"
+description = "Linux-oriented TSPL toolkit for the MUNBYN ITPP130B thermal label printer"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "MUNBYN ITPP130B Linux Driver Project" }
+]
+keywords = ["munbyn", "itpp130b", "tspl", "cups", "thermal-printer", "label-printer"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Printing",
+  "Topic :: Software Development :: Libraries :: Python Modules"
+]
+
+[project.scripts]
+munbyn-itpp130b = "munbyn_itpp130b.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
