@@ -63,7 +63,8 @@ def build_parser() -> argparse.ArgumentParser:
     text = sub.add_parser("text", help="Generate a simple TSPL text smoke label.")
     add_label_options(text)
     text.add_argument("--text", default="ITPP130B TSPL")
-    text.add_argument("--out", required=True)
+    text.add_argument("--out")
+    text.add_argument("--device")
 
     rect = sub.add_parser("black-rect", help="Generate a black rectangle TSPL test label.")
     add_label_options(rect)
@@ -112,15 +113,22 @@ def main(argv: list[str] | None = None) -> int:
         print(f"sent {sent} bytes to {args.device}")
         return 0
     if args.command == "text":
-        payload = gen.text(args.text)
+        payload = gen.text_label(args.text)
     elif args.command == "black-rect":
         payload = gen.black_rect(width_dots=args.rect_w_dots, height_dots=args.rect_h_dots)
     else:
         parser.error(f"unknown command {args.command}")
 
-    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.out).write_bytes(payload)
-    print(f"wrote {args.out} ({len(payload)} bytes)")
+    if args.command == "text" and not args.out and not args.device:
+        parser.error("text requires --out, --device, or both")
+
+    if args.out:
+        Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.out).write_bytes(payload)
+        print(f"wrote {args.out} ({len(payload)} bytes)")
+    if getattr(args, "device", None):
+        sent = USBTransport(args.device).send(payload)
+        print(f"sent {sent} bytes to {args.device}")
     return 0
 
 

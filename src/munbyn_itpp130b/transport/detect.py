@@ -21,6 +21,8 @@ class PrinterIdentity:
 
     def human_summary(self) -> str:
         if not self.found:
+            if self.raw:
+                return f"MUNBYN ITPP130B USB device {self.vid}:{self.pid} not found. {self.raw}"
             return f"MUNBYN ITPP130B USB device {self.vid}:{self.pid} not found."
         location = f"Bus {self.bus} Device {self.device}" if self.bus and self.device else "USB"
         return f"{location}: ID {self.vid}:{self.pid} {self.description or ''}".strip()

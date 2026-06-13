@@ -30,6 +30,9 @@ class TSPLGenerator:
     def text(self, text: str, x: int = 20, y: int = 20, font: str = "0") -> bytes:
         return self.header() + _lines(f'TEXT {x},{y},"{font}",0,1,1,"{_escape_tspl_text(text)}"', "PRINT 1")
 
+    def text_label(self, text: str, x: int = 20, y: int = 20, font: str = "0") -> bytes:
+        return self.text(text=text, x=x, y=y, font=font)
+
     def bitmap(self, raster: BitmapRaster, x: int = 0, y: int = 0, mode: int = 1) -> bytes:
         raster.validate()
         command = f"BITMAP {x},{y},{raster.width_bytes},{raster.height_dots},{mode},".encode("ascii")

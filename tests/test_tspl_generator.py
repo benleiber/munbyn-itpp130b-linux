@@ -15,6 +15,10 @@ class TSPLGeneratorTests(unittest.TestCase):
         self.assertIn(b'TEXT 20,20,"0",0,1,1,"ITPP130B TSPL"\r\n', payload)
         self.assertTrue(payload.endswith(b"PRINT 1\r\n"))
 
+    def test_text_label_alias_matches_public_api_spec(self) -> None:
+        generator = TSPLGenerator(Label.shipping_4x6())
+        self.assertEqual(generator.text_label("ITPP130B TSPL"), generator.text("ITPP130B TSPL"))
+
     def test_pbm_fixture_generates_bitmap_payload(self) -> None:
         fixture = Path("experiments/fixtures/black-rect.pbm")
         payload = TSPLGenerator().from_image(fixture)
@@ -30,6 +34,7 @@ class TSPLGeneratorTests(unittest.TestCase):
         status = TransportStatus(
             device="/dev/usb/lp0",
             device_exists=True,
+            device_writable=True,
             identity_found=True,
             driver_bound=True,
             detail="ok",
