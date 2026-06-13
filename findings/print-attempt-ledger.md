@@ -57,12 +57,26 @@ Notes: Still do not use USBPcap, raw copy, Linux, CUPS, or TSPL replay for this 
 
 ```text
 ID: ATTEMPT-003
-Status: pending physical result
+Status: did nothing
 What is being tested: Programmatic Windows official-driver test page can produce physical output.
 Payload: Windows driver test page invoked with PrintUIEntry /k.
 Transport path: Windows PrintUIEntry -> official Munbyn ITPP130 driver -> USB printer.
 Single human action: Observe the physical printer only.
-Observed physical result: pending user report
+Observed physical result: no print / did nothing
 Artifacts: artifacts/raw/62-attempt-003-printui-status.txt
 Notes: This attempt was initiated by Codex. Windows created a Test Page job, then the local queue later reported JobCount 0. This is not success without physical output.
+```
+
+## ATTEMPT-004
+
+```text
+ID: ATTEMPT-004
+Status: pending physical result
+What is being tested: Programmatic Windows GDI/application rendering through the official MUNBYN driver can produce physical output.
+Payload: One 4x6 rendered label containing large text "ATTEMPT 004 GDI TEST" and a border.
+Transport path: Windows GDI rendering -> official Munbyn ITPP130 driver -> USB printer.
+Single human action: Observe the physical printer only.
+Observed physical result: pending user report
+Artifacts: artifacts/raw/63-attempt-004-gdi-print-script.ps1, artifacts/raw/64-attempt-004-gdi-status.txt, artifacts/raw/65-attempt-004-gdi-followup-status.txt
+Notes: This is not raw TSPL. Codex initiated this attempt through the Windows printer driver. Windows created job ID 5, then the queue cleared. This is not success without physical output.
 ```

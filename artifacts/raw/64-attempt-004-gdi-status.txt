@@ -1,0 +1,31 @@
+﻿# ATTEMPT-004 Windows GDI print status
+2026-06-13T11:13:31.6187529-07:00
+
+
+Name          : \\192.168.68.67\Munbyn ITPP130
+ShareName     : Munbyn
+DriverName    : Munbyn ITPP130
+PortName      : USB001
+PrinterStatus : Normal
+JobCount      : 0
+Shared        : True
+Type          : Connection
+
+
+
+
+Print jobs:
+
+
+
+ID            : 5
+DocumentName  : ATTEMPT-004 GDI TEST
+JobStatus     : Spooling
+SubmittedTime : 6/13/2026 11:13:20 AM
+Size          : 0
+TotalPages    : 0
+PagesPrinted  : 0
+UserName      : windows10utility
+
+
+
