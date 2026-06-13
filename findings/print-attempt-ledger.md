@@ -214,3 +214,17 @@ Physical result: not applicable; identify is software-only.
 Artifacts: artifacts/raw/80-test-001-identify.txt
 Notes: Command was run inside the validation venv at /tmp/munbyn-v0.1.0-validation/.venv using source archive from commit 5f53284.
 ```
+
+## TEST-002
+
+```text
+ID: TEST-002
+Status: fail
+What is being tested: v0.1.0 CLI can report raw transport readiness on the Debian research VM.
+Exact command: munbyn-itpp130b status
+Software output:
+  /dev/usb/lp0: not ready. Bus 009 Device 003: ID 5958:0130 YXWL ITPP130B; raw usblp device node exists; raw usblp device node is not writable; check permissions or use sudo; usblp driver bound
+Physical result: not applicable; status is software-only.
+Artifacts: artifacts/raw/81-test-002-status.txt, artifacts/raw/82-test-002-permission-diagnostics.txt
+Notes: The printer is attached and bound to usblp, but /dev/usb/lp0 is root:lp mode 0660 and user ben is not in group lp. This is an environment permission issue, not a protocol or transport ownership failure.
+```
