@@ -2,6 +2,14 @@
 
 Rule: run exactly one attempt at a time. Do not start the next attempt until the current result is recorded.
 
+Physical label orientation:
+
+```text
+4 inches wide x 6 inches tall
+101.6 mm wide x 152.4 mm tall
+portrait orientation
+```
+
 Result values:
 
 - `pending`
