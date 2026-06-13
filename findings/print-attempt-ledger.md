@@ -228,3 +228,18 @@ Physical result: not applicable; status is software-only.
 Artifacts: artifacts/raw/81-test-002-status.txt, artifacts/raw/82-test-002-permission-diagnostics.txt
 Notes: The printer is attached and bound to usblp, but /dev/usb/lp0 is root:lp mode 0660 and user ben is not in group lp. This is an environment permission issue, not a protocol or transport ownership failure.
 ```
+
+## TEST-002-R1
+
+```text
+ID: TEST-002-R1
+Status: pass
+What is being tested: v0.1.0 CLI can report raw transport readiness after fixing the Debian user permission issue.
+Environment fix before retest: sudo usermod -aG lp ben; fresh SSH login.
+Exact command: munbyn-itpp130b status
+Software output:
+  /dev/usb/lp0: ready. Bus 009 Device 003: ID 5958:0130 YXWL ITPP130B; raw usblp device node exists; raw usblp device node is writable; usblp driver bound
+Physical result: not applicable; status is software-only.
+Artifacts: artifacts/raw/83-test-002-permission-fix.txt, artifacts/raw/84-test-002-status-after-lp-group.txt
+Notes: User ben is now a member of group lp in new sessions. This confirms TEST-002 passes once normal Linux device permissions are configured.
+```
