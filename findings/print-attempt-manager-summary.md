@@ -4,9 +4,9 @@ Date: 2026-06-13
 
 ## Executive Summary
 
-No verified physical output has been achieved.
+Verified physical feed has now been achieved.
 
-The most important new fact is `ATTEMPT-009`: pressing the physical feed button produced no label feed and no print. That bypasses all protocol, Windows, Linux, USB, CUPS, and spooler paths. Before further protocol or replay work, the printer's physical ready state, power, media, button behavior, and current USB ownership should be reviewed.
+Earlier, `ATTEMPT-009` showed the feed button did nothing. After a power-cycle, `ATTEMPT-010` showed the printer lit blue, beeped once medium-length and once short at power-on, and a normal FEED press worked. The printer is therefore not in a total hardware/feed failure state. Priority should move to USB ownership and transport.
 
 ## Serialized Attempt Table
 
@@ -21,6 +21,7 @@ The most important new fact is `ATTEMPT-009`: pressing the physical feed button 
 | ATTEMPT-007 | Remote DCOM WMI test page | remote Windows test page | DCOM WMI `PrintTestPage` | inconclusive | access denied before job |
 | ATTEMPT-008 | Win32 RAW spooler write | existing `dimension-test-4x6.tspl` | OpenPrinter/WritePrinter RAW -> shared queue | did nothing | wrote 3453 bytes, job created and queue cleared |
 | ATTEMPT-009 | Hardware feed button | none | physical feed button | did nothing | no software involved |
+| ATTEMPT-010 | Hardware feed after power-cycle | none | physical feed button | fed blank label | blue LED, medium beep then short beep at power-on |
 
 ## Technical Evidence
 
@@ -33,14 +34,14 @@ Known USB/device facts:
 Linux VM issue:
 
 ```text
-usb 9-1: can't set config #1, error -32
+Earlier: usb 9-1: can't set config #1, error -32
+After Windows VM shutdown/removal: usblp binds and /dev/usb/lp0 exists
 ```
 
 Consequences:
 
-- `/dev/usb/lp0` is not created.
-- `usblp` cannot bind.
-- direct libusb can open the device but cannot set configuration or claim interface.
+- Earlier, `/dev/usb/lp0` was not created and `usblp` could not bind.
+- After ownership cleanup, Debian reports `Driver=usblp` and `/dev/usb/lp0`.
 
 Windows shared-printer observations:
 
@@ -63,6 +64,7 @@ Important interpretation:
 - Jobs can be accepted and cleared by Windows without physical output.
 - The vendor `Dynamic Print Monitor` means the shared queue is not a transparent raw USB pipe.
 - If Debian currently sees the USB device, Windows may not actually own the physical printer despite having a configured USB001 queue.
+- Later discovery: the Windows Proxmox VM that previously ran the printer was still on. It has now been shut down and the printer is being removed from that VM as a USB device; only the Linux research VM should have passthrough now.
 
 Protocol evidence remains strong but unverified by physical print:
 
@@ -72,11 +74,11 @@ Protocol evidence remains strong but unverified by physical print:
 
 ## Current Hypotheses
 
-1. The printer may not be physically ready: power, media, cover, calibration, or hardware state.
-2. USB ownership may be confused between Proxmox/Debian passthrough and the Windows host queue.
-3. The Windows print queue may be stale: it accepts jobs but is not connected to the physical printer.
-4. The Linux VM transport is blocked at USB configuration, independently of protocol.
-5. The protocol is likely TSPL, but protocol work should remain paused until one physical feed/print is achieved.
+1. USB ownership may be confused between Proxmox/Debian passthrough and the Windows host queue.
+2. The Windows print queue may be stale: it accepts jobs but is not connected to the physical printer.
+3. The Linux VM transport is blocked at USB configuration, independently of protocol.
+4. The printer may have been in a hung state before power-cycle, but the physical feed path now works.
+5. The protocol is likely TSPL, but physical software-driven print is still not verified.
 
 ## External Review Questions
 
@@ -89,8 +91,8 @@ Protocol evidence remains strong but unverified by physical print:
 
 ## Recommended Next Steps
 
-1. Verify physical printer state first: power LED, error LED, cover closed, labels loaded, feed-button behavior, and any calibration sequence.
-2. Ensure the printer is assigned to exactly one host. Avoid simultaneous Windows queue plus Debian passthrough ambiguity.
-3. If hardware feed works after reset/calibration, rerun exactly one software attempt.
-4. If hardware feed still does nothing, pause software work and troubleshoot printer hardware/state.
-5. Once a known-good physical print/feed exists, capture it with USBPcap or equivalent before replay/comparison work.
+1. Confirm the printer is assigned to exactly one host: the Linux research VM.
+2. Check whether Debian still sees `5958:0130` and whether `/dev/usb/lp0` appears after Windows VM shutdown/USB removal.
+3. If Debian owns the USB device and configures successfully, run exactly one Linux transport attempt.
+4. If Windows owns the device, run exactly one official-driver print and capture with USBPcap if it physically prints.
+5. If USB configuration still fails in Debian, focus on Proxmox passthrough/ownership before protocol work.

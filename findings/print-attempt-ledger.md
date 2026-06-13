@@ -163,12 +163,40 @@ Notes: This bypasses Windows, Linux, USB, CUPS, TSPL, and all host transport. Fa
 
 ```text
 ID: ATTEMPT-010
-Status: pending
+Status: fed blank label
 What is being tested: Printer physical readiness after USB isolation, power-cycle, media reload, calibration, and self-test sequence.
 Payload: None for feed/calibration; built-in printer self-test if two-beep hold works.
 Transport path: Physical printer controls only; no Windows, Linux, USB host, CUPS, or TSPL.
 Single human action: Follow docs/root-cause-analysis.md recommended physical test exactly and report LED state, beep count, feed movement, self-test output, or no response.
-Observed physical result: pending user report
+Observed physical result: After power off/on, printer lit blue, beeped once medium-length and once short at power-on, then a normal FEED press worked.
 Artifacts: docs/root-cause-analysis.md
-Notes: Do not send software jobs during this test. This determines whether the printer is physically ready before any transport/protocol work resumes.
+Notes: Physical feed path is working after power-cycle. This rules against a total printer hardware/feed mechanism failure and moves priority to USB ownership/transport.
+```
+
+## ATTEMPT-011
+
+```text
+ID: ATTEMPT-011
+Status: configured
+What is being tested: Linux research VM USB ownership/configuration after Windows Proxmox VM shutdown and USB removal.
+Payload: None; diagnostic only.
+Transport path: Proxmox USB passthrough -> Debian VM 192.168.68.82 -> lsusb/usblp/sysfs.
+Single human action: None; Codex runs read-only diagnostics.
+Observed physical result: not applicable
+Artifacts: artifacts/raw/74-attempt-011-linux-ownership-after-windows-removal.txt, artifacts/raw/75-attempt-011-linux-ownership-clean.txt
+Notes: Linux now sees Bus 009 Device 003, bConfigurationValue=1, Driver=usblp, and /dev/usb/lp0 exists. The previous `can't set config #1, error -32` appears resolved after Windows VM shutdown/USB removal and printer power-cycle.
+```
+
+## ATTEMPT-012
+
+```text
+ID: ATTEMPT-012
+Status: pending physical result
+What is being tested: Linux raw usblp transport can produce physical output using an existing TSPL payload.
+Payload: Existing experiments/tspl-text.prn payload; no new protocol generation.
+Transport path: Debian VM 192.168.68.82 -> /dev/usb/lp0 -> printer.
+Single human action: Observe the physical printer only.
+Observed physical result: pending user report
+Artifacts: artifacts/raw/76-attempt-012-linux-usblp-print.txt
+Notes: This is the first Linux print attempt after /dev/usb/lp0 appeared. It uses an existing small TSPL text payload. The VM wrote 124 bytes to /dev/usb/lp0 successfully with no observed kernel error.
 ```

@@ -6,7 +6,7 @@ Date: 2026-06-13
 
 Protocol development is suspended until the physical printer is in a known-good operational state.
 
-The key fact is:
+The earlier key fact was:
 
 ```text
 ATTEMPT-009
@@ -14,7 +14,15 @@ Physical feed button
 Result: no feed, no print
 ```
 
-This bypasses TSPL, Windows drivers, Linux, Proxmox, USB, CUPS, and raw transport. A printer that cannot respond to its own feed button is not ready for protocol validation.
+That bypassed TSPL, Windows drivers, Linux, Proxmox, USB, CUPS, and raw transport. A later power-cycle changed the physical state:
+
+```text
+ATTEMPT-010
+Power off/on, then FEED
+Result: blue light, medium beep then short beep at power-on, normal FEED press worked
+```
+
+This means the printer is not currently in a total hardware/feed failure state. Root-cause priority moves to USB ownership and transport.
 
 ## Evidence Summary
 
@@ -31,8 +39,9 @@ Bulk IN: 0x81
 Linux VM issue:
 
 ```text
-usb 9-1: can't set config #1, error -32
-/dev/usb/lp0 is not created
+Earlier: usb 9-1: can't set config #1, error -32
+Earlier: /dev/usb/lp0 was not created
+After Windows VM shutdown/removal and power-cycle: /dev/usb/lp0 exists and usblp binds
 ```
 
 Windows shared queue issue:
@@ -45,10 +54,18 @@ Port monitor: Dynamic Print Monitor
 Jobs accepted/cleared but no physical output
 ```
 
-Most important physical issue:
+Ownership update:
 
 ```text
-Feed button did nothing
+The Windows Proxmox VM that previously ran the printer was still on.
+It has now been shut down and the printer is being removed from that VM as a USB device.
+Only the Linux research VM should have USB passthrough now.
+```
+
+Most important physical update:
+
+```text
+Feed button works after power-cycle
 ```
 
 ## MUNBYN ITPP130B Feed/Calibration Behavior
@@ -100,16 +117,16 @@ flowchart LR
   P["Physical MUNBYN ITPP130B USB printer"]
   H["Proxmox host / physical USB controller"]
   D["Debian VM 192.168.68.82"]
-  W["Windows print host 192.168.68.67"]
+  W["Windows print VM/host 192.168.68.67 (shut down / USB removed)"]
   C["Codex workstation"]
 
   P --> H
-  H -->|"USB passthrough currently visible"| D
-  W -->|"Configured stale or prior USB001 queue"| P
+  H -->|"USB passthrough target"| D
+  W -.->|"previous/stale USB001 queue"| P
   C -->|"SMB shared printer connection"| W
 ```
 
-Important uncertainty: Windows reports a local `USB001` MUNBYN queue, but Debian also sees the USB device descriptor. The physical USB device cannot be exclusively owned by both at the same time. Therefore, at least one view may be stale, partial, or disconnected from a live physical printer path.
+Important update: Windows was still powered on earlier, so host ownership was ambiguous. After removing the printer from the Windows VM and leaving only the Linux research VM with passthrough, the next diagnostic is whether Debian can now set configuration and bind `usblp`.
 
 ## Can A Stale Windows Queue Accept Jobs?
 
@@ -216,13 +233,13 @@ Do not send software print jobs during this test.
 Most likely current blocker:
 
 ```text
-Printer hardware/state or physical readiness
+Protocol or print command path, now that physical feed and Linux usblp transport are available
 ```
 
 Secondary likely blocker:
 
 ```text
-USB ownership/conflict or Proxmox passthrough
+Linux transport details or payload acceptance
 ```
 
 Temporarily deprioritized:
