@@ -158,3 +158,17 @@ Observed physical result: no print or feed / did nothing
 Artifacts: user observation
 Notes: This bypasses Windows, Linux, USB, CUPS, TSPL, and all host transport. Failure here suggests a printer hardware/power/media/state issue, a disabled/unresponsive feed button, or that the printer is not in a ready state.
 ```
+
+## ATTEMPT-010
+
+```text
+ID: ATTEMPT-010
+Status: pending
+What is being tested: Printer physical readiness after USB isolation, power-cycle, media reload, calibration, and self-test sequence.
+Payload: None for feed/calibration; built-in printer self-test if two-beep hold works.
+Transport path: Physical printer controls only; no Windows, Linux, USB host, CUPS, or TSPL.
+Single human action: Follow docs/root-cause-analysis.md recommended physical test exactly and report LED state, beep count, feed movement, self-test output, or no response.
+Observed physical result: pending user report
+Artifacts: docs/root-cause-analysis.md
+Notes: Do not send software jobs during this test. This determines whether the printer is physically ready before any transport/protocol work resumes.
+```
