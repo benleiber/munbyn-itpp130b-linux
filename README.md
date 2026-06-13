@@ -2,23 +2,144 @@
 
 Reusable Linux-oriented TSPL toolkit for printing to the MUNBYN ITPP130B without a Windows print host.
 
-The goal is a distributable printer layer that other Linux users, CUPS queues, scripts, or future web apps can call. This repo intentionally does not contain the phone upload web app.
+This repo is the printer layer only. It intentionally does not contain a phone upload web app, marketplace integration, or CUPS desktop workflow.
 
-## Current Status
+## v0.1.0 Status
 
-- Device identity confirmed: `5958:0130`, manufacturer `YXWL`, product `ITPP130B`.
-- USB descriptors identify a standard USB Printer Class interface:
-  - class `7` Printer
-  - subclass `1` Printer
-  - protocol `2` Bidirectional
-  - bulk IN endpoint `0x81`
-  - bulk OUT endpoint `0x02`
-- Windows driver analysis strongly indicates TSPL:
-  - `drivers/Munbyn_ITPP130.DDD` contains `TSPL`.
-  - `drivers/MunbynWinLatestRender_64.dll` contains TSPL templates including `SIZE`, `GAP`, `BITMAP`, `PRINT`, `DENSITY`, and `SPEED`.
-- Linux USB passthrough currently blocks live printing: the kernel logs `can't set config #1, error -32`, and `/dev/usb/lp0` is not created.
-- Protocol and generator work continue independently from USB access.
-- Current image input support is PBM/PGM. PNG/PDF support is planned as an optional layer so the core package stays reusable.
+Confirmed working in `v0.1.0`:
+
+- Identify the printer over USB: `5958:0130 YXWL ITPP130B`.
+- Report Linux raw printer readiness through `/dev/usb/lp0`.
+- Send raw TSPL/PRN bytes to the printer.
+- Generate a simple TSPL text label.
+- Print a generated text label from Linux.
+
+Validated commands:
+
+```bash
+munbyn-itpp130b identify
+munbyn-itpp130b status
+munbyn-itpp130b send experiments/tspl-text.prn --device /dev/usb/lp0
+munbyn-itpp130b text --text "ITPP130B TSPL" --out /tmp/itpp130b-cli-test.tspl
+munbyn-itpp130b text --text "ITPP130B TSPL" --device /dev/usb/lp0
+```
+
+Not yet part of `v0.1.0`:
+
+- PNG input workflow.
+- PDF input workflow.
+- 4x6 shipping-label normalization.
+- CUPS filter/backend.
+- libusb direct transport.
+
+## Hardware And Protocol
+
+- Device identity: USB VID `5958`, PID `0130`.
+- Manufacturer string: `YXWL`.
+- Product string: `ITPP130B`.
+- USB class: Printer Class, bidirectional protocol.
+- Linux transport validated through `usblp` at `/dev/usb/lp0`.
+- Printer language: TSPL, confirmed by Windows driver analysis and physical Linux prints.
+
+## Debian Prerequisites
+
+Install Python and USB utilities:
+
+```bash
+sudo apt-get update
+sudo apt-get install -y python3 python3-pip python3-venv usbutils
+```
+
+On some Debian systems the venv package is versioned:
+
+```bash
+sudo apt-get install -y python3.11-venv
+```
+
+## Installation
+
+From the repo root on Linux:
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -e .
+```
+
+Confirm the CLI is available:
+
+```bash
+munbyn-itpp130b --help
+```
+
+## USB Ownership Warning
+
+The printer must be owned by the Linux system running the toolkit.
+
+Do not attach the printer to a Windows VM, another Proxmox guest, CUPS queue, or other host at the same time. A previous validation failure was caused by a Windows Proxmox VM still owning the USB device while Linux was also configured for passthrough.
+
+Expected Linux device:
+
+```bash
+lsusb -d 5958:0130
+ls -l /dev/usb/lp0
+```
+
+The raw printer node commonly appears as:
+
+```text
+crw-rw---- 1 root lp ... /dev/usb/lp0
+```
+
+If `munbyn-itpp130b status` reports that `/dev/usb/lp0` is not writable, add your user to the `lp` group and start a fresh login session:
+
+```bash
+sudo usermod -aG lp "$USER"
+```
+
+For a first validation, `sudo` can also be used with the send command.
+
+## Quick Start
+
+Identify the printer:
+
+```bash
+munbyn-itpp130b identify
+```
+
+Check transport readiness:
+
+```bash
+munbyn-itpp130b status
+```
+
+Generate a TSPL text label without printing:
+
+```bash
+munbyn-itpp130b text --text "ITPP130B TSPL" --out /tmp/itpp130b-cli-test.tspl
+```
+
+Send an existing TSPL payload:
+
+```bash
+munbyn-itpp130b send /tmp/itpp130b-cli-test.tspl --device /dev/usb/lp0
+```
+
+Generate and print a text label in one command:
+
+```bash
+munbyn-itpp130b text --text "ITPP130B TSPL" --device /dev/usb/lp0
+```
+
+## Python API
+
+```python
+from munbyn_itpp130b import Label, TSPLGenerator, USBTransport
+
+label = Label.shipping_4x6()
+payload = TSPLGenerator(label).text_label("ITPP130B TSPL")
+USBTransport("/dev/usb/lp0").send(payload)
+```
 
 ## Repository Layout
 
@@ -30,75 +151,30 @@ The goal is a distributable printer layer that other Linux users, CUPS queues, s
 - `scripts/` - repeatable collection and setup scripts.
 - `tools/` - compatibility/helper scripts that call the package or analyze captures.
 - `experiments/` - generated test payloads and protocol experiments.
-- `findings/` - concise conclusions and next-action notes.
+- `findings/` - conclusions, validation notes, and release evidence.
 - `examples/` - library usage examples.
 - `tests/` - package tests.
 
-See [docs/package-architecture.md](docs/package-architecture.md) and [docs/roadmap.md](docs/roadmap.md).
+## Validation Evidence
 
-## Intended Interfaces
+See:
 
-CLI:
+- `findings/print-attempt-ledger.md`
+- `findings/v0.1.0-gap-analysis.md`
+- `findings/v0.1.0-clean-install-validation.md`
 
-```bash
-munbyn-itpp130b generate label.pbm --out label.tspl
-munbyn-itpp130b print label.pbm --device /dev/usb/lp0
-munbyn-itpp130b send label.tspl --device /dev/usb/lp0
-munbyn-itpp130b identify
-munbyn-itpp130b status
-```
+`v0.1.0` passed real-hardware validation on a Debian research VM using `/dev/usb/lp0`.
 
-Python:
+## Tests
 
-```python
-from munbyn_itpp130b import Label, TSPLGenerator, USBTransport
-
-tspl = TSPLGenerator(Label.shipping_4x6()).from_image("label.pbm")
-USBTransport("/dev/usb/lp0").send(tspl)
-```
-
-## Quick Commands
-
-Collect Linux descriptors from the Debian VM:
-
-```powershell
-.\scripts\collect-linux.ps1 -HostName 192.168.68.82 -User ben
-```
-
-Generate TSPL smoke-test payloads:
-
-```powershell
-python .\tools\tspl.py text --out experiments\tspl-text.prn --text "ITPP130B TSPL"
-python .\tools\tspl.py black-rect --out experiments\tspl-black-rect.prn
-python .\tools\tspl.py generate experiments\fixtures\black-rect.pbm --out experiments\tspl-fixture-image.prn
-```
-
-Analyze generated or captured TSPL:
-
-```powershell
-python .\tools\analyze_tspl.py experiments\tspl-black-rect.prn
-```
-
-Send a raw payload from the VM once the USB device is configured and `/dev/usb/lp0` exists:
+From the repo root:
 
 ```bash
-sudo python3 tools/send_raw.py --device /dev/usb/lp0 experiments/tspl-text.prn
+PYTHONPATH=src python -m unittest discover -s tests
 ```
 
-Run package tests:
+On PowerShell:
 
 ```powershell
 $env:PYTHONPATH='src'; python -m unittest discover -s tests
 ```
-
-## Immediate Blocker
-
-Linux can read descriptors, but the VM/kernel cannot set USB configuration 1:
-
-```text
-usb 9-1: can't set config #1, error -32
-```
-
-Until that is fixed, print-language tests cannot reach the printer from Linux. See `findings/linux-usb-configuration-blocker.md`.
-
-This does not block Windows-capture comparison, TSPL generator work, CUPS print-path design, or printer-lineage research. See `findings/parallel-development-plan.md`.
