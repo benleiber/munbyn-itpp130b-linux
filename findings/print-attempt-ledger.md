@@ -71,12 +71,12 @@ Notes: This attempt was initiated by Codex. Windows created a Test Page job, the
 
 ```text
 ID: ATTEMPT-004
-Status: pending physical result
+Status: did nothing
 What is being tested: Programmatic Windows GDI/application rendering through the official MUNBYN driver can produce physical output.
 Payload: One 4x6 rendered label containing large text "ATTEMPT 004 GDI TEST" and a border.
 Transport path: Windows GDI rendering -> official Munbyn ITPP130 driver -> USB printer.
 Single human action: Observe the physical printer only.
-Observed physical result: pending user report
+Observed physical result: no print / did nothing
 Artifacts: artifacts/raw/63-attempt-004-gdi-print-script.ps1, artifacts/raw/64-attempt-004-gdi-status.txt, artifacts/raw/65-attempt-004-gdi-followup-status.txt
 Notes: This is not raw TSPL. Codex initiated this attempt through the Windows printer driver. Windows created job ID 5, then the queue cleared. This is not success without physical output.
 ```
