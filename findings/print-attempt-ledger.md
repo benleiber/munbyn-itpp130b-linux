@@ -326,3 +326,22 @@ Physical result: not applicable; clean install validation did not send a print j
 Artifacts: artifacts/raw/90-v0.1.0-clean-install-validation.txt, findings/v0.1.0-clean-install-validation.md
 Notes: Debian needed python3.11-venv installed. User ben needed membership in group lp for non-sudo access to /dev/usb/lp0.
 ```
+
+## TEST-006
+
+```text
+ID: TEST-006
+Status: fail
+What is being tested: v0.2.0 4x6 TSPL BITMAP border/dimension payload can print with correct orientation, dimensions, and polarity.
+Payload: experiments/test-006-border-4x6.tspl
+Payload analysis:
+  bytes: 124346
+  sha256: 0d3ded3f9259201335ff0defbf0cb7318c46f7c6bf250a3f10b8e559f1f5baef
+  BITMAP 0,0,102,1218,1
+Exact command: munbyn-itpp130b send /tmp/test-006-border-4x6.tspl --device /dev/usb/lp0
+Software output:
+  sent 124346 bytes to /dev/usb/lp0
+Physical result: printed, but bitmap polarity is inverted. The label shows a dark filled background with light/white border, center cross, and tick marks instead of black border/cross/ticks on a white background.
+Artifacts: artifacts/raw/91-test-006-border-4x6-analysis.txt, artifacts/raw/92-test-006-border-4x6-send.txt, artifacts/photos/test-006-border-4x6-inverted-output.jpg
+Notes: USB transport and TSPL BITMAP transmission work. TEST-006 does not pass because the printer renders the current packed bitmap polarity opposite of the intended fixture. Retest with inverted raster is required before proceeding to TEST-007 or TEST-008.
+```
