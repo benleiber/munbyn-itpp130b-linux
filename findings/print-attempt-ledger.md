@@ -364,3 +364,22 @@ Physical result: printed a mostly white 4x6 label with black border, center cros
 Artifacts: artifacts/raw/93-test-006-r1-border-4x6-inverted-analysis.txt, artifacts/raw/94-test-006-r1-border-4x6-inverted-send.txt, artifacts/photos/test-006-r1-border-4x6-pass.jpg
 Notes: TEST-006 passes with inverted raster data. This confirms TSPL BITMAP transport, 4x6 dimensions, and observed printer bitmap polarity for this fixture.
 ```
+
+## TEST-007
+
+```text
+ID: TEST-007
+Status: pass
+What is being tested: v0.2.0 TSPL BITMAP can print a solid black rectangle using the observed physical black polarity.
+Payload: experiments/test-007-black-rect.tspl
+Payload analysis:
+  bytes: 3710
+  sha256: 05fc2eca9db13359f5b930b595604d1f2dc6244a10fe87800e259e64e2e39684
+  BITMAP 20,20,30,120,1
+Exact command: munbyn-itpp130b send /tmp/test-007-black-rect.tspl --device /dev/usb/lp0
+Software output:
+  sent 3710 bytes to /dev/usb/lp0
+Physical result: printed a solid black rectangle. In the user photo, the rectangle appears near the lower-right edge of the photographed label orientation.
+Artifacts: artifacts/raw/95-test-007-black-rect-analysis.txt, artifacts/raw/96-test-007-black-rect-send.txt, artifacts/photos/test-007-black-rect-pass.jpg
+Notes: This confirms a compact TSPL BITMAP rectangle prints physically with the corrected zero-bit black polarity.
+```
