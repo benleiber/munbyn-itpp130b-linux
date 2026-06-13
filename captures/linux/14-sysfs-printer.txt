@@ -1,0 +1,19 @@
+$ sh -c for d in /sys/bus/usb/devices/*; do [ -f "$d/idVendor" ] || continue; if [ "$(cat "$d/idVendor")" = "5958" ] && [ "$(cat "$d/idProduct")" = "0130" ]; then echo "### $d"; for f in busnum devnum devpath idVendor idProduct bcdDevice bDeviceClass bDeviceSubClass bDeviceProtocol manufacturer product serial speed bNumConfigurations authorized configuration; do [ -r "$d/$f" ] && printf "%s=" "$f" && cat "$d/$f"; done; find "$d" -maxdepth 2 -type f \( -name bInterfaceClass -o -name bInterfaceSubClass -o -name bInterfaceProtocol -o -name bInterfaceNumber -o -name interface -o -name modalias \) -print -exec cat {} \;; fi; done
+### /sys/bus/usb/devices/9-1
+busnum=9
+devnum=2
+devpath=1
+idVendor=5958
+idProduct=0130
+bcdDevice=0200
+bDeviceClass=00
+bDeviceSubClass=00
+bDeviceProtocol=00
+manufacturer=YXWL
+product=ITPP130B
+serial=0000000
+speed=12
+bNumConfigurations=1
+authorized=1
+configuration=
+exit=0

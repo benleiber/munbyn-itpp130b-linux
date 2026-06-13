@@ -1,0 +1,32 @@
+$ sh -c dpkg -l | grep -Ei "cups|printer|foo2|zj|gutenprint|raster|escpos|libusb|usbutils|python3-usb" || true; command -v escpos-cli || true; python3 - <<"PY"
+mods=["usb","escpos"]
+for m in mods:
+ try:
+  __import__(m); print(m,"ok")
+ except Exception as e: print(m,"missing",e)
+PY
+ii  cups                            2.4.2-3+deb12u9                amd64        Common UNIX Printing System(tm) - PPD/driver support, web interface
+ii  cups-browsed                    1.28.17-3+deb12u2              amd64        OpenPrinting CUPS Filters - cups-browsed
+ii  cups-bsd                        2.4.2-3+deb12u9                amd64        Common UNIX Printing System(tm) - BSD commands
+ii  cups-client                     2.4.2-3+deb12u9                amd64        Common UNIX Printing System(tm) - client programs (SysV)
+ii  cups-common                     2.4.2-3+deb12u9                all          Common UNIX Printing System(tm) - common files
+ii  cups-core-drivers               2.4.2-3+deb12u9                amd64        Common UNIX Printing System(tm) - driverless printing
+ii  cups-daemon                     2.4.2-3+deb12u9                amd64        Common UNIX Printing System(tm) - daemon
+ii  cups-filters                    1.28.17-3+deb12u2              amd64        OpenPrinting CUPS Filters - Main Package
+ii  cups-filters-core-drivers       1.28.17-3+deb12u2              amd64        OpenPrinting CUPS Filters - Driverless printing
+ii  cups-ipp-utils                  2.4.2-3+deb12u9                amd64        Common UNIX Printing System(tm) - IPP developer/admin utilities
+ii  cups-ppdc                       2.4.2-3+deb12u9                amd64        Common UNIX Printing System(tm) - PPD manipulation utilities
+ii  cups-server-common              2.4.2-3+deb12u9                all          Common UNIX Printing System(tm) - server common files
+ii  ipp-usb                         0.9.23-1+b4                    amd64        Daemon for IPP over USB printer support
+ii  libcups2:amd64                  2.4.2-3+deb12u9                amd64        Common UNIX Printing System(tm) - Core library
+ii  libcupsfilters1:amd64           1.28.17-3+deb12u2              amd64        OpenPrinting CUPS Filters - Shared library
+ii  libfontembed1:amd64             1.28.17-3+deb12u2              amd64        OpenPrinting CUPS Filters - Font Embed Shared library
+ii  libgusb2:amd64                  0.3.10-1                       amd64        GLib wrapper around libusb1
+ii  libijs-0.35:amd64               0.35-15                        amd64        IJS raster image transport protocol: shared library
+ii  liblerc4:amd64                  4.0.0+ds-2                     amd64        Limited Error Raster Compression library
+ii  libusb-1.0-0:amd64              2:1.0.26-1                     amd64        userspace USB programming library
+ii  usbutils                        1:014-1+deb12u1                amd64        Linux USB utilities
+usb missing No module named 'usb'
+escpos missing No module named 'escpos'
+
+exit=0

@@ -1,0 +1,73 @@
+### drivers\Munbyn_ITP04.DDD (512 bytes)
+terms: Munbyn, MUNBYN
+  Munbyn ITP04
+
+### drivers\Munbyn_ITPP130.DDD (512 bytes)
+terms: TSPL, ITPP130, Munbyn, MUNBYN
+  Munbyn ITPP130
+  TSPL
+
+### drivers\Munbyn_ITPP249B.DDD (512 bytes)
+terms: TSPL, Munbyn, MUNBYN
+  Munbyn ITPP249B
+  TSPL
+
+### drivers\Munbyn_ITPP941.DDD (512 bytes)
+terms: TSPL, Munbyn, MUNBYN
+  Munbyn ITPP941
+  TSPL
+
+### drivers\Munbyn_ITPP941P.DDD (512 bytes)
+terms: TSPL, Munbyn, MUNBYN
+  Munbyn ITPP941P
+  TSPL
+
+### drivers\Munbyn_P44S.DDD (512 bytes)
+terms: TSPL, Munbyn, MUNBYN
+  Munbyn P44S
+  TSPL
+
+### drivers\Munbyn_RW301.DDD (512 bytes)
+terms: TSPL, Munbyn, MUNBYN
+  Munbyn RW301
+  TSPL
+
+### drivers\Munbyn_RW301B.DDD (512 bytes)
+terms: TSPL, Munbyn, MUNBYN
+  Munbyn RW301B
+  TSPL
+
+### drivers\Munbyn_RW411.DDD (512 bytes)
+terms: TSPL, Munbyn, MUNBYN
+  Munbyn RW411
+  TSPL
+
+### drivers\Munbyn_RW411B.DDD (512 bytes)
+terms: TSPL, Munbyn, MUNBYN
+  Munbyn RW411B
+  TSPL
+
+### drivers\MunbynWinLatestRender_64.dll (82592 bytes)
+terms: TSPL, ZPL, Raster, BITMAP, DENSITY, SPEED, SIZE, GAP, CLS, TEXT, Munbyn, MUNBYN
+  .text
+  BITMAP 0,0,%d,%d,1,
+  SIZE %d mm,%d mm
+  GAP %.1f mm,%.1f mm
+  GAP 0 mm,0 mm
+
+### drivers\MunbynWinLatestRenderUI_64.dll (1561760 bytes)
+terms: Label, BITMAP, DENSITY, SPEED, SIZE, GAP, TEXT, Munbyn, MUNBYN
+  .text
+
+### drivers\vendor\130Bwind-download.bin (7939 bytes)
+terms: SIZE, TEXT, Munbyn, MUNBYN
+    <title>Munbyn-Win-Driver-Latest-v1.2.7.exe - pCloud</title>
+        // Disable contextMenu except on filemanager
+        document.addEventListener("contextmenu", function(e) {
+          var isTextarea = e.target.tagName.toUpperCase() == 'TEXTAREA';
+          if (isInput || isTextarea) {
+
+### drivers\vendor\Munbyn-Win-Driver-Latest-v1.2.7.exe (1409864 bytes)
+terms: EPL, SIZE, CLS, Munbyn, MUNBYN
+  InstanceSize
+

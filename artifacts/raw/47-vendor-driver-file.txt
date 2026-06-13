@@ -1,0 +1,8 @@
+﻿
+
+FullName      : C:\Users\benle\projects\munybyn-itpp130b-linux\drivers\vendor\130Bwind-download.bin
+Length        : 7939
+LastWriteTime : 6/13/2026 10:32:09 AM
+
+
+

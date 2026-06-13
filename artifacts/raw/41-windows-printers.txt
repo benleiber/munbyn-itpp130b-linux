@@ -1,0 +1,41 @@
+﻿
+
+Name          : OneNote (Desktop)
+ShareName     : 
+DriverName    : Send to Microsoft OneNote 16 Driver
+PortName      : nul:
+PrinterStatus : Normal
+Shared        : False
+Published     : False
+Type          : Local
+
+Name          : OneNote (Desktop) - Protected
+ShareName     : 
+DriverName    : Microsoft Virtual Print Class Driver
+PortName      : Microsoft.Office.OneNoteVirtualPrinter_8wekyb3d8bbwe_onenote-psa:print-to-onenote_S-1-5-21-3839875149-2
+                136517024-1725218651-1001
+PrinterStatus : Normal
+Shared        : False
+Published     : False
+Type          : Local
+
+Name          : Microsoft Print to PDF
+ShareName     : 
+DriverName    : Microsoft Print To PDF
+PortName      : PORTPROMPT:
+PrinterStatus : Normal
+Shared        : False
+Published     : False
+Type          : Local
+
+Name          : \\192.168.68.67\Munbyn ITPP130
+ShareName     : Munbyn
+DriverName    : Munbyn ITPP130
+PortName      : USB001
+PrinterStatus : Normal
+Shared        : True
+Published     : False
+Type          : Connection
+
+
+

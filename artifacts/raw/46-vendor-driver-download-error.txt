@@ -1,0 +1,8 @@
+﻿Invoke-WebRequest : Object reference not set to an instance of an object.
+At line:4 char:11
++   $resp = Invoke-WebRequest -Uri 'https://munbyn.biz/130Bwind' -Maxim ...
++           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Invoke-WebRequest], NullReferenceException
+    + FullyQualifiedErrorId : System.NullReferenceException,Microsoft.PowerShell.Commands.InvokeWebRequestCommand
+ 
+
