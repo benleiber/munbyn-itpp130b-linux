@@ -16,11 +16,7 @@ class FileTransport:
 
 
 class USBTransport:
-    """Raw Linux USB printer-node transport.
-
-    This uses the kernel `usblp` device node when available. A future libusb
-    implementation can share the same `send(payload)` interface.
-    """
+    """Raw Linux USB printer-node transport."""
 
     def __init__(self, device: str | Path = "/dev/usb/lp0", chunk_size: int = 4096) -> None:
         self.device = Path(device)

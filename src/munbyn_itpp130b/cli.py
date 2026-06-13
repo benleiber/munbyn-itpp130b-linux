@@ -84,10 +84,10 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     if args.command == "identify":
-        print(identify_device())
+        print(identify_device().human_summary())
         return 0
     if args.command == "status":
-        print(transport_status(args.device))
+        print(transport_status(args.device).human_summary())
         return 0
     if args.command == "send":
         payload = Path(args.payload).read_bytes()

@@ -2,6 +2,8 @@ from pathlib import Path
 import unittest
 
 from munbyn_itpp130b import Label, TSPLGenerator
+from munbyn_itpp130b.generator import BitmapRaster
+from munbyn_itpp130b.transport.status import TransportStatus
 
 
 class TSPLGeneratorTests(unittest.TestCase):
@@ -18,6 +20,22 @@ class TSPLGeneratorTests(unittest.TestCase):
         payload = TSPLGenerator().from_image(fixture)
         self.assertIn(b"BITMAP 0,0,4,16,1,", payload)
         self.assertTrue(payload.endswith(b"\r\nPRINT 1\r\n"))
+
+    def test_new_generator_module_exports_bitmap_raster(self) -> None:
+        raster = BitmapRaster(width_dots=8, height_dots=1, data=b"\xff")
+        raster.validate()
+        self.assertEqual(raster.width_bytes, 1)
+
+    def test_transport_status_summary(self) -> None:
+        status = TransportStatus(
+            device="/dev/usb/lp0",
+            device_exists=True,
+            identity_found=True,
+            driver_bound=True,
+            detail="ok",
+        )
+        self.assertTrue(status.ready)
+        self.assertIn("ready", status.human_summary())
 
 
 if __name__ == "__main__":

@@ -11,7 +11,7 @@ This roadmap keeps the reusable printer layer separate from future applications 
 - Raw `/dev/usb/lp0` transport.
 - Payload analysis and USBPcap extraction helpers.
 
-Status: in progress.
+Status: in progress. First package split into `transport/` and `generator/` modules is complete.
 
 ## Milestone 2: Protocol Confirmation
 
@@ -29,7 +29,7 @@ Status: pending capture.
 - Normalize/crop/rotate common 4x6 labels.
 - Preserve a clean API so callers can choose their own preprocessing pipeline.
 
-Status: planned.
+Status: started for PNG and other Pillow-readable image formats through optional Pillow support.
 
 ## Milestone 4: Linux Transports
 

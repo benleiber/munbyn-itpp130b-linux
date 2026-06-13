@@ -30,10 +30,17 @@ The future web app should call this package as a library or shell out to the CLI
 src/munbyn_itpp130b/
   __init__.py       Public package exports.
   label.py          Physical label defaults and sizing.
-  protocol.py       TSPL payload generation.
-  image.py          Image/PBM/PGM to packed 1-bit raster.
-  transport.py      Output transports such as /dev/usb/lp0.
-  discovery.py      Best-effort Linux identify/status helpers.
+  generator/
+    tspl.py         TSPL payload generation.
+    image.py        Image/PBM/PGM/optional Pillow input.
+    bitmap.py       Packed 1-bit raster model.
+  transport/
+    usblp.py        Output transport for /dev/usb/lp0.
+    detect.py       USB printer discovery.
+    status.py       Ownership/readiness checks.
+  protocol.py       Compatibility shim for older imports.
+  image.py          Compatibility shim for older imports.
+  discovery.py      Compatibility shim for older imports.
   cli.py            munbyn-itpp130b command line interface.
 ```
 
