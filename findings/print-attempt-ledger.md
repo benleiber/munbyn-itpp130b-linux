@@ -403,3 +403,22 @@ Physical result: printed the visible PNG-derived pattern with border, diagonals,
 Artifacts: artifacts/raw/97-test-008-png-visible-pattern-analysis.txt, artifacts/raw/98-test-008-png-visible-pattern-send.txt, artifacts/photos/test-008-png-visible-pattern-edge-note.jpg
 Notes: User observed that the printed pattern is creeping off the label edge slightly. PNG conversion and BITMAP printing are validated, but v0.2.0 should account for printable-area margin/offset before using edge-touching real labels.
 ```
+
+## TEST-009
+
+```text
+ID: TEST-009
+Status: pass
+What is being tested: v0.2.0 printable-area calibration for 4x6 TSPL BITMAP output.
+Payload: experiments/test-009-printable-area-calibration.tspl
+Payload analysis:
+  bytes: 124346
+  sha256: a3b1e8aee52026a908a96b48b423c7cedb85d321853f30a287fe054a4120f668
+  BITMAP 0,0,102,1218,1
+Exact command: munbyn-itpp130b send /tmp/test-009-printable-area-calibration.tspl --device /dev/usb/lp0
+Software output:
+  sent 124346 bytes to /dev/usb/lp0
+Physical result: printed calibration label. Nominal edge and inset borders at 2, 4, 8, 16, and 24 dots are visible in the photo, but edge-touching content is very close to the label boundary. The pattern does not show a severe transport or raster dimension error.
+Artifacts: artifacts/raw/99-test-009-printable-area-calibration-analysis.txt, artifacts/raw/100-test-009-printable-area-calibration-send.txt, artifacts/photos/test-009-printable-area-calibration.jpg
+Notes: Adopt a conservative 24-dot default safe inset for generated image/bitmap print placement. Keep CLI/API x/y overrides for calibration and advanced users.
+```

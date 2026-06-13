@@ -5,6 +5,8 @@ from pathlib import Path
 from ..label import Label
 from .bitmap import BitmapRaster
 
+DEFAULT_SAFE_MARGIN_DOTS = 24
+
 
 def _lines(*items: str) -> bytes:
     return ("\r\n".join(items) + "\r\n").encode("ascii")
@@ -47,11 +49,22 @@ class TSPLGenerator:
         )
         return self.bitmap(raster, x=x, y=y)
 
-    def from_image(self, path: str | Path, threshold: int = 128, invert: bool = False, x: int = 0, y: int = 0) -> bytes:
+    def from_image(
+        self,
+        path: str | Path,
+        threshold: int = 128,
+        invert: bool = False,
+        x: int | None = None,
+        y: int | None = None,
+    ) -> bytes:
         from .image import raster_from_image
 
         raster = raster_from_image(path, threshold=threshold, invert=invert)
-        return self.bitmap(raster, x=x, y=y)
+        return self.bitmap(
+            raster,
+            x=DEFAULT_SAFE_MARGIN_DOTS if x is None else x,
+            y=DEFAULT_SAFE_MARGIN_DOTS if y is None else y,
+        )
 
 
 def _escape_tspl_text(value: str) -> str:

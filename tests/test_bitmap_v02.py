@@ -2,6 +2,7 @@ from pathlib import Path
 import unittest
 
 from munbyn_itpp130b import Label, TSPLGenerator
+from munbyn_itpp130b.generator import DEFAULT_SAFE_MARGIN_DOTS
 from munbyn_itpp130b.generator.image import raster_from_image, raster_from_pbm_or_pgm, raster_from_pillow
 
 
@@ -62,6 +63,23 @@ class BitmapV02Tests(unittest.TestCase):
         self.assertEqual(raster.width_dots, 240)
         self.assertEqual(raster.height_dots, 160)
         self.assertEqual(raster.width_bytes, 30)
+
+    def test_image_generation_uses_default_safe_margin(self) -> None:
+        payload = TSPLGenerator(Label.shipping_4x6()).from_image(
+            FIXTURES / "bitmap-pattern-17x3.pbm",
+            invert=True,
+        )
+        expected = f"BITMAP {DEFAULT_SAFE_MARGIN_DOTS},{DEFAULT_SAFE_MARGIN_DOTS},3,3,1,".encode("ascii")
+        self.assertIn(expected, payload)
+
+    def test_image_generation_allows_explicit_offset_override(self) -> None:
+        payload = TSPLGenerator(Label.shipping_4x6()).from_image(
+            FIXTURES / "bitmap-pattern-17x3.pbm",
+            invert=True,
+            x=0,
+            y=0,
+        )
+        self.assertIn(b"BITMAP 0,0,3,3,1,", payload)
 
 
 if __name__ == "__main__":

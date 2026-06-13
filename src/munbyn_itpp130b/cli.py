@@ -44,8 +44,8 @@ def build_parser() -> argparse.ArgumentParser:
     generate.add_argument("--out", required=True, help="Output TSPL file.")
     generate.add_argument("--threshold", type=int, default=128)
     generate.add_argument("--invert", action="store_true")
-    generate.add_argument("--x", type=int, default=0)
-    generate.add_argument("--y", type=int, default=0)
+    generate.add_argument("--x", type=int, default=None, help="BITMAP x offset in dots. Defaults to safe image margin.")
+    generate.add_argument("--y", type=int, default=None, help="BITMAP y offset in dots. Defaults to safe image margin.")
 
     print_cmd = sub.add_parser("print", help="Generate TSPL from an image and send it.")
     add_label_options(print_cmd)
@@ -53,8 +53,8 @@ def build_parser() -> argparse.ArgumentParser:
     print_cmd.add_argument("--device", default="/dev/usb/lp0")
     print_cmd.add_argument("--threshold", type=int, default=128)
     print_cmd.add_argument("--invert", action="store_true")
-    print_cmd.add_argument("--x", type=int, default=0)
-    print_cmd.add_argument("--y", type=int, default=0)
+    print_cmd.add_argument("--x", type=int, default=None, help="BITMAP x offset in dots. Defaults to safe image margin.")
+    print_cmd.add_argument("--y", type=int, default=None, help="BITMAP y offset in dots. Defaults to safe image margin.")
 
     send = sub.add_parser("send", help="Send raw TSPL/PRN bytes to the printer.")
     send.add_argument("payload")

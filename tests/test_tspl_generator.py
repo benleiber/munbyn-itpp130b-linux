@@ -2,7 +2,7 @@ from pathlib import Path
 import unittest
 
 from munbyn_itpp130b import Label, TSPLGenerator
-from munbyn_itpp130b.generator import BitmapRaster
+from munbyn_itpp130b.generator import DEFAULT_SAFE_MARGIN_DOTS, BitmapRaster
 from munbyn_itpp130b.transport.status import TransportStatus
 
 
@@ -22,7 +22,8 @@ class TSPLGeneratorTests(unittest.TestCase):
     def test_pbm_fixture_generates_bitmap_payload(self) -> None:
         fixture = Path("experiments/fixtures/black-rect.pbm")
         payload = TSPLGenerator().from_image(fixture)
-        self.assertIn(b"BITMAP 0,0,4,16,1,", payload)
+        expected = f"BITMAP {DEFAULT_SAFE_MARGIN_DOTS},{DEFAULT_SAFE_MARGIN_DOTS},4,16,1,".encode("ascii")
+        self.assertIn(expected, payload)
         self.assertTrue(payload.endswith(b"\r\nPRINT 1\r\n"))
 
     def test_new_generator_module_exports_bitmap_raster(self) -> None:
