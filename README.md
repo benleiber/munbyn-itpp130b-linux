@@ -4,15 +4,20 @@ Reusable Linux-oriented TSPL toolkit for printing to the MUNBYN ITPP130B without
 
 This repo is the printer layer only. It intentionally does not contain a phone upload web app, marketplace integration, or CUPS desktop workflow.
 
-## v0.1.0 Status
+## v0.2.0 Status
 
-Confirmed working in `v0.1.0`:
+Confirmed working in `v0.2.0`:
 
 - Identify the printer over USB: `5958:0130 YXWL ITPP130B`.
 - Report Linux raw printer readiness through `/dev/usb/lp0`.
 - Send raw TSPL/PRN bytes to the printer.
 - Generate a simple TSPL text label.
 - Print a generated text label from Linux.
+- Generate TSPL `BITMAP` payloads.
+- Convert PBM/PGM images without third-party dependencies.
+- Convert PNG images when Pillow is installed.
+- Print 4x6 bitmap calibration and PNG-derived fixtures.
+- Apply a default 24-dot safe image margin to reduce edge clipping.
 
 Validated commands:
 
@@ -22,11 +27,11 @@ munbyn-itpp130b status
 munbyn-itpp130b send experiments/tspl-text.prn --device /dev/usb/lp0
 munbyn-itpp130b text --text "ITPP130B TSPL" --out /tmp/itpp130b-cli-test.tspl
 munbyn-itpp130b text --text "ITPP130B TSPL" --device /dev/usb/lp0
+munbyn-itpp130b generate label.png --invert --out label.tspl
 ```
 
-Not yet part of `v0.1.0`:
+Not yet part of `v0.2.0`:
 
-- PNG input workflow.
 - PDF input workflow.
 - 4x6 shipping-label normalization.
 - CUPS filter/backend.
@@ -54,6 +59,12 @@ On some Debian systems the venv package is versioned:
 
 ```bash
 sudo apt-get install -y python3.11-venv
+```
+
+PNG input requires Pillow:
+
+```bash
+python -m pip install ".[image]"
 ```
 
 ## Installation
@@ -131,6 +142,18 @@ Generate and print a text label in one command:
 munbyn-itpp130b text --text "ITPP130B TSPL" --device /dev/usb/lp0
 ```
 
+Generate a PNG-derived TSPL bitmap payload:
+
+```bash
+munbyn-itpp130b generate label.png --invert --out /tmp/label.tspl
+```
+
+Image generation defaults to a 24-dot safe margin: `BITMAP 24,24,...`. Override it when needed:
+
+```bash
+munbyn-itpp130b generate label.png --invert --x 0 --y 0 --out /tmp/edge-test.tspl
+```
+
 ## Python API
 
 ```python
@@ -139,6 +162,14 @@ from munbyn_itpp130b import Label, TSPLGenerator, USBTransport
 label = Label.shipping_4x6()
 payload = TSPLGenerator(label).text_label("ITPP130B TSPL")
 USBTransport("/dev/usb/lp0").send(payload)
+```
+
+PNG/image example:
+
+```python
+from munbyn_itpp130b import Label, TSPLGenerator
+
+payload = TSPLGenerator(Label.shipping_4x6()).from_image("label.png", invert=True)
 ```
 
 ## Repository Layout
@@ -162,8 +193,9 @@ See:
 - `findings/print-attempt-ledger.md`
 - `findings/v0.1.0-gap-analysis.md`
 - `findings/v0.1.0-clean-install-validation.md`
+- `docs/bitmap-png-printing.md`
 
-`v0.1.0` passed real-hardware validation on a Debian research VM using `/dev/usb/lp0`.
+`v0.2.0` passed real-hardware validation on a Debian research VM using `/dev/usb/lp0`.
 
 ## Tests
 

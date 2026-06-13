@@ -422,3 +422,22 @@ Physical result: printed calibration label. Nominal edge and inset borders at 2,
 Artifacts: artifacts/raw/99-test-009-printable-area-calibration-analysis.txt, artifacts/raw/100-test-009-printable-area-calibration-send.txt, artifacts/photos/test-009-printable-area-calibration.jpg
 Notes: Adopt a conservative 24-dot default safe inset for generated image/bitmap print placement. Keep CLI/API x/y overrides for calibration and advanced users.
 ```
+
+## TEST-010
+
+```text
+ID: TEST-010
+Status: pass
+What is being tested: v0.2.0 PNG-derived TSPL BITMAP print using the default 24-dot safe margin.
+Payload: experiments/test-010-png-safe-margin.tspl
+Payload analysis:
+  bytes: 4910
+  sha256: 7fe39abd7c0ef8f478b803245f0617f178d11bdaa2c85d2686978e0484c7fed9
+  BITMAP 24,24,30,160,1
+Exact command: munbyn-itpp130b send /tmp/test-010-png-safe-margin.tspl --device /dev/usb/lp0
+Software output:
+  sent 4910 bytes to /dev/usb/lp0
+Physical result: printed the PNG-derived pattern fully inside the label edge with the 24-dot safe margin.
+Artifacts: artifacts/raw/101-test-010-png-safe-margin-analysis.txt, artifacts/raw/102-test-010-png-safe-margin-send.txt, artifacts/photos/test-010-png-safe-margin-pass.jpg
+Notes: This resolves the TEST-008 edge creep/clipping observation for the PNG fixture. The default image placement is now safer while explicit x/y overrides remain available.
+```

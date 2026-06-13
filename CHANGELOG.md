@@ -1,5 +1,24 @@
 # Changelog
 
+## v0.2.0 - 2026-06-13
+
+- Confirmed TSPL `BITMAP` printing on the physical ITPP130B.
+- Confirmed 4x6 bitmap dimensions using a border/dimension physical test.
+- Confirmed PNG input conversion through optional Pillow dependency.
+- Confirmed PNG-derived bitmap print after adding a default 24-dot safe image margin.
+- Documented observed bitmap polarity: for the tested ITPP130B TSPL path, zero bits printed black and one bits printed white.
+- Added deterministic bitmap fixture generation and tests for:
+  - raster byte packing
+  - TSPL `BITMAP` command dimensions
+  - PNG fixture conversion
+  - default safe margin and explicit offset overrides
+- Added physical validation artifacts for:
+  - `TEST-006-R1` 4x6 border/dimension label
+  - `TEST-007` solid black rectangle
+  - `TEST-008` PNG-derived pattern
+  - `TEST-009` printable-area calibration
+  - `TEST-010` PNG-derived pattern with safe margin
+
 ## v0.1.0 - 2026-06-13
 
 - Confirmed physical Linux printing through `/dev/usb/lp0`.
