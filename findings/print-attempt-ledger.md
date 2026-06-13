@@ -383,3 +383,23 @@ Physical result: printed a solid black rectangle. In the user photo, the rectang
 Artifacts: artifacts/raw/95-test-007-black-rect-analysis.txt, artifacts/raw/96-test-007-black-rect-send.txt, artifacts/photos/test-007-black-rect-pass.jpg
 Notes: This confirms a compact TSPL BITMAP rectangle prints physically with the corrected zero-bit black polarity.
 ```
+
+## TEST-008
+
+```text
+ID: TEST-008
+Status: pass
+What is being tested: v0.2.0 PNG input can be converted through the optional Pillow path into TSPL BITMAP and printed physically.
+Payload: experiments/test-008-png-visible-pattern.tspl
+Source image: experiments/fixtures/test-008-visible-pattern-240x160.png
+Payload analysis:
+  bytes: 4908
+  sha256: c51a2331568f2589e611fd20fc8c24f714cef97918c02b7cb2dc558ad202fb4a
+  BITMAP 0,0,30,160,1
+Exact command: munbyn-itpp130b send /tmp/test-008-png-visible-pattern.tspl --device /dev/usb/lp0
+Software output:
+  sent 4908 bytes to /dev/usb/lp0
+Physical result: printed the visible PNG-derived pattern with border, diagonals, bars, and block.
+Artifacts: artifacts/raw/97-test-008-png-visible-pattern-analysis.txt, artifacts/raw/98-test-008-png-visible-pattern-send.txt, artifacts/photos/test-008-png-visible-pattern-edge-note.jpg
+Notes: User observed that the printed pattern is creeping off the label edge slightly. PNG conversion and BITMAP printing are validated, but v0.2.0 should account for printable-area margin/offset before using edge-touching real labels.
+```
