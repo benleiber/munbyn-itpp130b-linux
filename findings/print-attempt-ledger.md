@@ -144,3 +144,17 @@ Observed physical result: no print / did nothing
 Artifacts: artifacts/raw/70-attempt-008-writeprinter-raw-script.ps1, artifacts/raw/71-attempt-008-writeprinter-raw-status.txt, artifacts/raw/72-attempt-008-writeprinter-followup-status.txt
 Notes: This is not a new generated variant. WritePrinter reported writing all 3453 bytes. A local connection job appeared and later cleared. This is not success without physical output.
 ```
+
+## ATTEMPT-009
+
+```text
+ID: ATTEMPT-009
+Status: did nothing
+What is being tested: Physical printer hardware can feed a label without any host/software path.
+Payload: None; hardware feed button only.
+Transport path: Physical printer feed button -> printer mechanism.
+Single human action: Press the physical feed button once.
+Observed physical result: no print or feed / did nothing
+Artifacts: user observation
+Notes: This bypasses Windows, Linux, USB, CUPS, TSPL, and all host transport. Failure here suggests a printer hardware/power/media/state issue, a disabled/unresponsive feed button, or that the printer is not in a ready state.
+```
