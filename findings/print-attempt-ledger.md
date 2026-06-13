@@ -1,0 +1,40 @@
+# Print Attempt Ledger
+
+Rule: run exactly one attempt at a time. Do not start the next attempt until the current result is recorded.
+
+Result values:
+
+- `pending`
+- `printed`
+- `fed blank label`
+- `flashed/error`
+- `did nothing`
+- `inconclusive`
+
+## Attempt Template
+
+```text
+ID:
+Status:
+What is being tested:
+Payload:
+Transport path:
+Single human action:
+Observed physical result:
+Artifacts:
+Notes:
+```
+
+## ATTEMPT-001
+
+```text
+ID: ATTEMPT-001
+Status: pending
+What is being tested: Official Windows MUNBYN driver can produce physical output.
+Payload: Normal Windows 4x6 document with large text "WINDOWS DRIVER TEST".
+Transport path: Windows print dialog -> official Munbyn ITPP130 driver -> USB printer.
+Single human action: Print one 4x6 label with large text "WINDOWS DRIVER TEST" through the installed MUNBYN printer/driver.
+Observed physical result: pending user report
+Artifacts: docs/usbpcap-known-good-print-plan.md
+Notes: Do not use USBPcap, raw copy, Linux, CUPS, or TSPL replay for this attempt.
+```
