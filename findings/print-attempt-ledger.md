@@ -345,3 +345,22 @@ Physical result: printed, but bitmap polarity is inverted. The label shows a dar
 Artifacts: artifacts/raw/91-test-006-border-4x6-analysis.txt, artifacts/raw/92-test-006-border-4x6-send.txt, artifacts/photos/test-006-border-4x6-inverted-output.jpg
 Notes: USB transport and TSPL BITMAP transmission work. TEST-006 does not pass because the printer renders the current packed bitmap polarity opposite of the intended fixture. Retest with inverted raster is required before proceeding to TEST-007 or TEST-008.
 ```
+
+## TEST-006-R1
+
+```text
+ID: TEST-006-R1
+Status: pass
+What is being tested: v0.2.0 4x6 TSPL BITMAP border/dimension payload with inverted raster polarity can print with correct orientation, dimensions, and polarity.
+Payload: experiments/test-006-r1-border-4x6-inverted.tspl
+Payload analysis:
+  bytes: 124346
+  sha256: 029579f9b2dfa3f2f296305e22815ca098b99b6f6f125e46e35ea10ee8878401
+  BITMAP 0,0,102,1218,1
+Exact command: munbyn-itpp130b send /tmp/test-006-r1-border-4x6-inverted.tspl --device /dev/usb/lp0
+Software output:
+  sent 124346 bytes to /dev/usb/lp0
+Physical result: printed a mostly white 4x6 label with black border, center cross, corner blocks, and measurement ticks. Orientation and dimensions appear correct.
+Artifacts: artifacts/raw/93-test-006-r1-border-4x6-inverted-analysis.txt, artifacts/raw/94-test-006-r1-border-4x6-inverted-send.txt, artifacts/photos/test-006-r1-border-4x6-pass.jpg
+Notes: TEST-006 passes with inverted raster data. This confirms TSPL BITMAP transport, 4x6 dimensions, and observed printer bitmap polarity for this fixture.
+```
