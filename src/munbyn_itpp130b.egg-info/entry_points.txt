@@ -1,2 +1,0 @@
-[console_scripts]
-munbyn-itpp130b = munbyn_itpp130b.cli:main
