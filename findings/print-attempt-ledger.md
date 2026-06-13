@@ -302,3 +302,27 @@ Physical result: printed
 Artifacts: artifacts/raw/88-test-005-text-device.txt
 Notes: User confirmed physical printed output. This validates the v0.1.0 text-to-device CLI path end to end.
 ```
+
+## CLEAN-INSTALL-001
+
+```text
+ID: CLEAN-INSTALL-001
+Status: pass
+What is being tested: v0.1.0 can be installed from source into a fresh Debian virtual environment and run the required non-printing smoke commands.
+Exact commands:
+  python3 -m venv .venv
+  . .venv/bin/activate
+  python -m pip install -e .
+  munbyn-itpp130b --help
+  munbyn-itpp130b identify
+  munbyn-itpp130b status
+  munbyn-itpp130b text --text "ITPP130B TSPL" --out /tmp/itpp130b-clean-install-test.tspl
+Software output:
+  Successfully installed munbyn-itpp130b-0.1.0
+  identify found Bus 009 Device 003: ID 5958:0130 YXWL ITPP130B
+  status reported /dev/usb/lp0: ready
+  text generation wrote 124 bytes with sha256 76ee8a838d96e1f7edf2425a499907d450a4f76d5fdff712b536d779461751f5
+Physical result: not applicable; clean install validation did not send a print job.
+Artifacts: artifacts/raw/90-v0.1.0-clean-install-validation.txt, findings/v0.1.0-clean-install-validation.md
+Notes: Debian needed python3.11-venv installed. User ben needed membership in group lp for non-sudo access to /dev/usb/lp0.
+```
