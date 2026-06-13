@@ -200,3 +200,17 @@ Observed physical result: printed text "ITPP130B TSPL"
 Artifacts: artifacts/raw/76-attempt-012-linux-usblp-print.txt
 Notes: This is the first Linux print attempt after /dev/usb/lp0 appeared. It uses an existing small TSPL text payload. The VM wrote 124 bytes to /dev/usb/lp0 successfully with no observed kernel error.
 ```
+
+## TEST-001
+
+```text
+ID: TEST-001
+Status: pass
+What is being tested: v0.1.0 CLI can identify the attached MUNBYN ITPP130B on the Debian research VM.
+Exact command: munbyn-itpp130b identify
+Software output:
+  Bus 009 Device 003: ID 5958:0130 YXWL ITPP130B
+Physical result: not applicable; identify is software-only.
+Artifacts: artifacts/raw/80-test-001-identify.txt
+Notes: Command was run inside the validation venv at /tmp/munbyn-v0.1.0-validation/.venv using source archive from commit 5f53284.
+```
