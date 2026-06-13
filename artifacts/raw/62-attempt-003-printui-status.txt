@@ -1,0 +1,18 @@
+﻿# ATTEMPT-003 Windows PrintUIEntry status
+2026-06-13T11:12:01.6865166-07:00
+
+
+Name          : \\192.168.68.67\Munbyn ITPP130
+ShareName     : Munbyn
+DriverName    : Munbyn ITPP130
+PortName      : USB001
+PrinterStatus : Normal
+JobCount      : 0
+Shared        : True
+Type          : Connection
+
+
+
+
+Print jobs:
+

@@ -43,12 +43,26 @@ Notes: Do not use USBPcap, raw copy, Linux, CUPS, or TSPL replay for this attemp
 
 ```text
 ID: ATTEMPT-002
-Status: pending
+Status: did nothing
 What is being tested: Windows printer properties/test-page path can produce physical output through the official MUNBYN driver.
 Payload: Windows printer test page or driver-maintenance test page, whichever the installed printer properties expose.
 Transport path: Windows printer properties -> official Munbyn ITPP130 driver -> USB printer.
 Single human action: Use Windows printer properties for the MUNBYN printer and click Print Test Page, or the closest built-in driver test/maintenance print action.
-Observed physical result: pending user report
+Observed physical result: manual test print did not print
 Artifacts: pending
 Notes: Still do not use USBPcap, raw copy, Linux, CUPS, or TSPL replay for this attempt.
+```
+
+## ATTEMPT-003
+
+```text
+ID: ATTEMPT-003
+Status: pending physical result
+What is being tested: Programmatic Windows official-driver test page can produce physical output.
+Payload: Windows driver test page invoked with PrintUIEntry /k.
+Transport path: Windows PrintUIEntry -> official Munbyn ITPP130 driver -> USB printer.
+Single human action: Observe the physical printer only.
+Observed physical result: pending user report
+Artifacts: artifacts/raw/62-attempt-003-printui-status.txt
+Notes: This attempt was initiated by Codex. Windows created a Test Page job, then the local queue later reported JobCount 0. This is not success without physical output.
 ```
