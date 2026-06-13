@@ -4,10 +4,10 @@ Capture date: 2026-06-13
 
 ## Installed Printer
 
-Windows has a shared printer connection:
+The original research system had a Windows printer connection:
 
 ```text
-Name: \\192.168.68.67\Munbyn ITPP130
+Name: \\Windows print host\Munbyn ITPP130
 DriverName: Munbyn ITPP130
 PortName: USB001
 Shared: True
@@ -28,7 +28,7 @@ ConfigFile: C:\WINDOWS\system32\spool\DRIVERS\x64\3\MunbynWinLatestRenderUI_64.d
 DataFile: C:\WINDOWS\system32\spool\DRIVERS\x64\3\Munbyn_ITPP130.DDD
 ```
 
-Copied files are stored in `drivers/`.
+Copied driver files are not redistributed in this public repository. Use `drivers/README.md` if you want to place your own local copies for analysis.
 
 ## Vendor Installer
 
@@ -38,7 +38,7 @@ The official shortlink `https://munbyn.biz/130Bwind` currently resolves through 
 Munbyn-Win-Driver-Latest-v1.2.7.exe
 ```
 
-The downloaded installer is stored at:
+The installer was downloaded locally during research, but it is not redistributed in this repository:
 
 ```text
 drivers/vendor/Munbyn-Win-Driver-Latest-v1.2.7.exe
@@ -60,18 +60,18 @@ TSPL, TSC, ZPL, EPL, CPCL, ESC/POS, Beeprt, Raster, Label, Thermal,
 BITMAP, DENSITY, SPEED, SIZE, GAP, CLS, TEXT, BARCODE
 ```
 
-Summary output is in `artifacts/raw/54-driver-term-summary.txt`.
+Summary output was produced locally; raw artifacts are excluded from the public repository.
 
 ## Protocol Evidence
 
-The model data file `drivers/Munbyn_ITPP130.DDD` contains the UTF-16 strings:
+The model data file `Munbyn_ITPP130.DDD`, when analyzed locally from the vendor driver package, contains the UTF-16 strings:
 
 ```text
 Munbyn ITPP130
 TSPL
 ```
 
-The render DLL `drivers/MunbynWinLatestRender_64.dll` contains TSPL command templates:
+The render DLL `MunbynWinLatestRender_64.dll`, when analyzed locally from the vendor driver package, contains TSPL command templates:
 
 ```text
 BITMAP 0,0,%d,%d,1,
@@ -90,4 +90,4 @@ SET TEAR ON
 
 The Windows driver strongly indicates that the MUNBYN ITPP130B print path is TSPL-compatible, using TSPL `BITMAP` raster output rather than ZPL, EPL, CPCL, or ESC/POS as the primary language.
 
-The next useful proof is a Linux raw write of a simple TSPL payload, but that currently depends on resolving the USB configuration failure documented in `findings/linux-usb-configuration-blocker.md`.
+This finding was later confirmed by physical Linux prints using raw TSPL over `/dev/usb/lp0`.

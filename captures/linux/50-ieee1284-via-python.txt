@@ -1,5 +1,0 @@
-$ python3 -
-init 0
-handle False
-
-exit=2

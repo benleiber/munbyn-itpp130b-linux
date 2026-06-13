@@ -95,8 +95,8 @@ Notes: This is not raw TSPL. Codex initiated this attempt through the Windows pr
 ID: ATTEMPT-005
 Status: inconclusive
 What is being tested: Remote Windows print host can print from its local Munbyn ITPP130 queue, bypassing this machine's shared-printer connection.
-Payload: Windows driver test page invoked on remote host 192.168.68.67.
-Transport path: PrintUIEntry remote host command -> Munbyn ITPP130 local queue on 192.168.68.67 -> USB001 -> printer.
+Payload: Windows driver test page invoked on remote host Windows print host.
+Transport path: PrintUIEntry remote host command -> Munbyn ITPP130 local queue on Windows print host -> USB001 -> printer.
 Single human action: Observe the physical printer only.
 Observed physical result: no physical result requested; command hung before creating a remote print job
 Artifacts: artifacts/raw/67-attempt-005-remote-printui-status.txt
@@ -109,12 +109,12 @@ Notes: Codex initiated remote PrintUIEntry. The command hung locally, no remote 
 ID: ATTEMPT-006
 Status: inconclusive
 What is being tested: Remote Windows print host can print from its local Munbyn ITPP130 queue through Win32_Printer.PrintTestPage.
-Payload: Windows printer test page generated on remote host 192.168.68.67.
+Payload: Windows printer test page generated on remote host Windows print host.
 Transport path: WMI/CIM Win32_Printer.PrintTestPage on remote host -> Munbyn ITPP130 local queue -> USB001 -> printer.
 Single human action: Observe the physical printer only.
 Observed physical result: no physical result requested; CIM/WinRM failed before invoking the print method
 Artifacts: artifacts/raw/68-attempt-006-remote-wmi-testpage-status.txt
-Notes: Get-CimInstance failed because WinRM TrustedHosts/HTTPS is not configured for 192.168.68.67.
+Notes: Get-CimInstance failed because WinRM TrustedHosts/HTTPS is not configured for Windows print host.
 ```
 
 ## ATTEMPT-007
@@ -123,7 +123,7 @@ Notes: Get-CimInstance failed because WinRM TrustedHosts/HTTPS is not configured
 ID: ATTEMPT-007
 Status: inconclusive
 What is being tested: Remote Windows print host can print from its local Munbyn ITPP130 queue through DCOM WMI Win32_Printer.PrintTestPage.
-Payload: Windows printer test page generated on remote host 192.168.68.67.
+Payload: Windows printer test page generated on remote host Windows print host.
 Transport path: DCOM WMI Get-WmiObject/PrintTestPage on remote host -> Munbyn ITPP130 local queue -> USB001 -> printer.
 Single human action: Observe the physical printer only.
 Observed physical result: no physical result requested; DCOM WMI access was denied before invoking the print method
@@ -138,7 +138,7 @@ ID: ATTEMPT-008
 Status: did nothing
 What is being tested: Windows spooler RAW WritePrinter path to the shared Munbyn queue can produce physical output.
 Payload: Existing experiments/dimension-test-4x6.tspl payload, unchanged from ATTEMPT dimension test.
-Transport path: Win32 OpenPrinter/WritePrinter RAW -> \\192.168.68.67\Munbyn ITPP130 shared queue -> remote USB001 -> printer.
+Transport path: Win32 OpenPrinter/WritePrinter RAW -> \\Windows print host\Munbyn ITPP130 shared queue -> remote USB001 -> printer.
 Single human action: Observe the physical printer only.
 Observed physical result: no print / did nothing
 Artifacts: artifacts/raw/70-attempt-008-writeprinter-raw-script.ps1, artifacts/raw/71-attempt-008-writeprinter-raw-status.txt, artifacts/raw/72-attempt-008-writeprinter-followup-status.txt
@@ -180,7 +180,7 @@ ID: ATTEMPT-011
 Status: configured
 What is being tested: Linux research VM USB ownership/configuration after Windows Proxmox VM shutdown and USB removal.
 Payload: None; diagnostic only.
-Transport path: Proxmox USB passthrough -> Debian VM 192.168.68.82 -> lsusb/usblp/sysfs.
+Transport path: Proxmox USB passthrough -> Debian research VM -> lsusb/usblp/sysfs.
 Single human action: None; Codex runs read-only diagnostics.
 Observed physical result: not applicable
 Artifacts: artifacts/raw/74-attempt-011-linux-ownership-after-windows-removal.txt, artifacts/raw/75-attempt-011-linux-ownership-clean.txt
@@ -194,7 +194,7 @@ ID: ATTEMPT-012
 Status: printed
 What is being tested: Linux raw usblp transport can produce physical output using an existing TSPL payload.
 Payload: Existing experiments/tspl-text.prn payload; no new protocol generation.
-Transport path: Debian VM 192.168.68.82 -> /dev/usb/lp0 -> printer.
+Transport path: Debian research VM -> /dev/usb/lp0 -> printer.
 Single human action: Observe the physical printer only.
 Observed physical result: printed text "ITPP130B TSPL"
 Artifacts: artifacts/raw/76-attempt-012-linux-usblp-print.txt
@@ -226,7 +226,7 @@ Software output:
   /dev/usb/lp0: not ready. Bus 009 Device 003: ID 5958:0130 YXWL ITPP130B; raw usblp device node exists; raw usblp device node is not writable; check permissions or use sudo; usblp driver bound
 Physical result: not applicable; status is software-only.
 Artifacts: artifacts/raw/81-test-002-status.txt, artifacts/raw/82-test-002-permission-diagnostics.txt
-Notes: The printer is attached and bound to usblp, but /dev/usb/lp0 is root:lp mode 0660 and user ben is not in group lp. This is an environment permission issue, not a protocol or transport ownership failure.
+Notes: The printer is attached and bound to usblp, but /dev/usb/lp0 is root:lp mode 0660 and the printer user is not in group lp. This is an environment permission issue, not a protocol or transport ownership failure.
 ```
 
 ## TEST-002-R1
@@ -235,13 +235,13 @@ Notes: The printer is attached and bound to usblp, but /dev/usb/lp0 is root:lp m
 ID: TEST-002-R1
 Status: pass
 What is being tested: v0.1.0 CLI can report raw transport readiness after fixing the Debian user permission issue.
-Environment fix before retest: sudo usermod -aG lp ben; fresh SSH login.
+Environment fix before retest: sudo usermod -aG lp user; fresh SSH login.
 Exact command: munbyn-itpp130b status
 Software output:
   /dev/usb/lp0: ready. Bus 009 Device 003: ID 5958:0130 YXWL ITPP130B; raw usblp device node exists; raw usblp device node is writable; usblp driver bound
 Physical result: not applicable; status is software-only.
 Artifacts: artifacts/raw/83-test-002-permission-fix.txt, artifacts/raw/84-test-002-status-after-lp-group.txt
-Notes: User ben is now a member of group lp in new sessions. This confirms TEST-002 passes once normal Linux device permissions are configured.
+Notes: the printer user is now a member of group lp in new sessions. This confirms TEST-002 passes once normal Linux device permissions are configured.
 ```
 
 ## TEST-003
@@ -324,7 +324,7 @@ Software output:
   text generation wrote 124 bytes with sha256 76ee8a838d96e1f7edf2425a499907d450a4f76d5fdff712b536d779461751f5
 Physical result: not applicable; clean install validation did not send a print job.
 Artifacts: artifacts/raw/90-v0.1.0-clean-install-validation.txt, findings/v0.1.0-clean-install-validation.md
-Notes: Debian needed python3.11-venv installed. User ben needed membership in group lp for non-sudo access to /dev/usb/lp0.
+Notes: Debian needed python3.11-venv installed. the printer user needed membership in group lp for non-sudo access to /dev/usb/lp0.
 ```
 
 ## TEST-006

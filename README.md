@@ -4,6 +4,12 @@ Reusable Linux-oriented TSPL toolkit for printing to the MUNBYN ITPP130B without
 
 This repo is the printer layer only. It intentionally does not contain a phone upload web app, marketplace integration, or CUPS desktop workflow.
 
+## Disclaimer
+
+This is an unofficial community project. It is not affiliated with, endorsed by, or supported by MUNBYN. MUNBYN and ITPP130B are trademarks of their respective owners.
+
+Use at your own risk. Thermal printers can waste labels, feed unexpectedly, or produce unintended output during testing. This software is provided without warranty.
+
 ## v0.2.0 Status
 
 Confirmed working in `v0.2.0`:
@@ -36,6 +42,7 @@ Not yet part of `v0.2.0`:
 - 4x6 shipping-label normalization.
 - CUPS filter/backend.
 - libusb direct transport.
+- Official MUNBYN support.
 
 ## Hardware And Protocol
 
@@ -194,6 +201,7 @@ See:
 - `findings/v0.1.0-gap-analysis.md`
 - `findings/v0.1.0-clean-install-validation.md`
 - `docs/bitmap-png-printing.md`
+- `docs/PRIVACY_AND_ARTIFACTS.md`
 
 `v0.2.0` passed real-hardware validation on a Debian research VM using `/dev/usb/lp0`.
 

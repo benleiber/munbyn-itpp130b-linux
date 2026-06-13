@@ -30,7 +30,7 @@ artifacts/raw/58-dimension-test-analysis.txt
 Copied payload to:
 
 ```text
-ben@192.168.68.82:/tmp/dimension-test-4x6.tspl
+user@debian-research-vm:/tmp/dimension-test-4x6.tspl
 ```
 
 Attempted transports:
@@ -63,7 +63,7 @@ artifacts/raw/60-dimension-test-usb-reset-attempt.txt
 Sent the same raw TSPL payload to the existing Windows share:
 
 ```text
-\\192.168.68.67\Munbyn
+\\Windows print host\Munbyn
 ```
 
 Command result:

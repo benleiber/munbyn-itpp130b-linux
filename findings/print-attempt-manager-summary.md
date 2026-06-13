@@ -22,7 +22,7 @@ ITPP130B TSPL
 | ATTEMPT-002 | Manual Windows printer test page | Windows/driver test page | Windows printer properties -> official driver | did nothing | not captured |
 | ATTEMPT-003 | Codex-initiated Windows test page | PrintUIEntry test page | local shared-printer connection -> remote Windows queue | did nothing | job created and queue cleared |
 | ATTEMPT-004 | Codex-initiated Windows GDI print | 4x6 `ATTEMPT 004 GDI TEST` with border | .NET PrintDocument/GDI -> official driver -> shared queue | did nothing | job created and queue cleared |
-| ATTEMPT-005 | Remote host PrintUIEntry | remote Windows test page | PrintUIEntry targeting `192.168.68.67` local queue | inconclusive | command hung before remote job |
+| ATTEMPT-005 | Remote host PrintUIEntry | remote Windows test page | PrintUIEntry targeting `Windows print host` local queue | inconclusive | command hung before remote job |
 | ATTEMPT-006 | Remote CIM/WMI test page | remote Windows test page | WinRM/CIM `Win32_Printer.PrintTestPage` | inconclusive | blocked by WinRM TrustedHosts/HTTPS |
 | ATTEMPT-007 | Remote DCOM WMI test page | remote Windows test page | DCOM WMI `PrintTestPage` | inconclusive | access denied before job |
 | ATTEMPT-008 | Win32 RAW spooler write | existing `dimension-test-4x6.tspl` | OpenPrinter/WritePrinter RAW -> shared queue | did nothing | wrote 3453 bytes, job created and queue cleared |
@@ -53,8 +53,8 @@ Consequences:
 
 Windows shared-printer observations:
 
-- Remote host `192.168.68.67` is reachable.
-- Share exists: `\\192.168.68.67\Munbyn`
+- Remote host `Windows print host` is reachable.
+- Share exists: `\\Windows print host\Munbyn`
 - Remote queue reports:
 
 ```text

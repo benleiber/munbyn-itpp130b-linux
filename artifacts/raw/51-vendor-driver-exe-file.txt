@@ -1,8 +1,0 @@
-﻿
-
-FullName      : C:\Users\benle\projects\munybyn-itpp130b-linux\drivers\vendor\Munbyn-Win-Driver-Latest-v1.2.7.exe
-Length        : 1409864
-LastWriteTime : 6/13/2026 10:32:30 AM
-
-
-

@@ -49,7 +49,7 @@ After Windows VM shutdown/removal and power-cycle: /dev/usb/lp0 exists and usblp
 Windows shared queue issue:
 
 ```text
-Remote host: 192.168.68.67
+Remote host: Windows print host
 Printer: Munbyn ITPP130
 Port: USB001
 Port monitor: Dynamic Print Monitor
@@ -118,8 +118,8 @@ Current inferred topology:
 flowchart LR
   P["Physical MUNBYN ITPP130B USB printer"]
   H["Proxmox host / physical USB controller"]
-  D["Debian VM 192.168.68.82"]
-  W["Windows print VM/host 192.168.68.67 (shut down / USB removed)"]
+  D["Debian research VM"]
+  W["Windows print host (shut down / USB removed)"]
   C["Codex workstation"]
 
   P --> H
