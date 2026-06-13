@@ -43,7 +43,7 @@ class TSPLGenerator:
         raster = BitmapRaster(
             width_dots=width_dots,
             height_dots=height_dots,
-            data=bytes([0xFF]) * width_bytes * height_dots,
+            data=bytes([0x00]) * width_bytes * height_dots,
         )
         return self.bitmap(raster, x=x, y=y)
 

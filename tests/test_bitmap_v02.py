@@ -24,6 +24,10 @@ class BitmapV02Tests(unittest.TestCase):
         self.assertIn(bytes.fromhex("aa aa 80 55 55 00 ff 00 00"), payload)
         self.assertTrue(payload.endswith(b"\r\nPRINT 1\r\n"))
 
+    def test_black_rect_uses_observed_physical_black_polarity(self) -> None:
+        payload = TSPLGenerator(Label.shipping_4x6()).black_rect(width_dots=16, height_dots=2)
+        self.assertIn(b"BITMAP 20,20,2,2,1,\x00\x00\x00\x00\r\nPRINT 1\r\n", payload)
+
     def test_4x6_border_fixture_dimensions_match_203dpi_label(self) -> None:
         label = Label.shipping_4x6()
         raster = raster_from_pbm_or_pgm(FIXTURES / "border-4x6-203dpi.pbm")
