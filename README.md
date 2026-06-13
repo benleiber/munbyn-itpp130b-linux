@@ -14,7 +14,8 @@ Research and implementation workspace for printing to the MUNBYN ITPP130B from L
 - Windows driver analysis strongly indicates TSPL:
   - `drivers/Munbyn_ITPP130.DDD` contains `TSPL`.
   - `drivers/MunbynWinLatestRender_64.dll` contains TSPL templates including `SIZE`, `GAP`, `BITMAP`, `PRINT`, `DENSITY`, and `SPEED`.
-- Linux USB passthrough currently blocks printing: the kernel logs `can't set config #1, error -32`, and `/dev/usb/lp0` is not created.
+- Linux USB passthrough currently blocks live printing: the kernel logs `can't set config #1, error -32`, and `/dev/usb/lp0` is not created.
+- Protocol and generator work continue independently from USB access.
 
 ## Repository Layout
 
@@ -40,6 +41,13 @@ Generate TSPL smoke-test payloads:
 ```powershell
 python .\tools\tspl.py text --output experiments\tspl-text.prn --text "ITPP130B TSPL"
 python .\tools\tspl.py black-rect --output experiments\tspl-black-rect.prn
+python .\tools\tspl.py image experiments\fixtures\black-rect.pbm --output experiments\tspl-fixture-image.prn
+```
+
+Analyze generated or captured TSPL:
+
+```powershell
+python .\tools\analyze_tspl.py experiments\tspl-black-rect.prn
 ```
 
 Send a raw payload from the VM once the USB device is configured and `/dev/usb/lp0` exists:
@@ -57,3 +65,5 @@ usb 9-1: can't set config #1, error -32
 ```
 
 Until that is fixed, print-language tests cannot reach the printer from Linux. See `findings/linux-usb-configuration-blocker.md`.
+
+This does not block Windows-capture comparison, TSPL generator work, CUPS print-path design, or printer-lineage research. See `findings/parallel-development-plan.md`.
