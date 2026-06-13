@@ -4,9 +4,15 @@ Date: 2026-06-13
 
 ## Executive Summary
 
-Verified physical feed has now been achieved.
+Verified Linux software-driven print has now been achieved.
 
 Earlier, `ATTEMPT-009` showed the feed button did nothing. After a power-cycle, `ATTEMPT-010` showed the printer lit blue, beeped once medium-length and once short at power-on, and a normal FEED press worked. The printer is therefore not in a total hardware/feed failure state. Priority should move to USB ownership and transport.
+
+After the Windows Proxmox VM was shut down and the printer was removed from that VM's USB devices, the Linux research VM configured the printer successfully. `ATTEMPT-012` wrote the existing TSPL text payload to `/dev/usb/lp0`, and the physical printer printed:
+
+```text
+ITPP130B TSPL
+```
 
 ## Serialized Attempt Table
 
@@ -22,6 +28,8 @@ Earlier, `ATTEMPT-009` showed the feed button did nothing. After a power-cycle, 
 | ATTEMPT-008 | Win32 RAW spooler write | existing `dimension-test-4x6.tspl` | OpenPrinter/WritePrinter RAW -> shared queue | did nothing | wrote 3453 bytes, job created and queue cleared |
 | ATTEMPT-009 | Hardware feed button | none | physical feed button | did nothing | no software involved |
 | ATTEMPT-010 | Hardware feed after power-cycle | none | physical feed button | fed blank label | blue LED, medium beep then short beep at power-on |
+| ATTEMPT-011 | Linux USB ownership check | none | Proxmox passthrough -> Debian VM -> usblp | not applicable | `/dev/usb/lp0` appeared |
+| ATTEMPT-012 | Linux raw usblp TSPL print | existing `tspl-text.prn` | Debian VM -> `/dev/usb/lp0` -> printer | printed | wrote 124 bytes; printed `ITPP130B TSPL` |
 
 ## Technical Evidence
 
@@ -72,13 +80,13 @@ Protocol evidence remains strong but unverified by physical print:
 - Render DLL contains TSPL command templates: `SIZE`, `GAP`, `BITMAP`, `PRINT`, `DENSITY`, `SPEED`, `SET TEAR ON`.
 - No attempt has proven that TSPL bytes reached the physical printer.
 
-## Current Hypotheses
+## Current Conclusions
 
-1. USB ownership may be confused between Proxmox/Debian passthrough and the Windows host queue.
-2. The Windows print queue may be stale: it accepts jobs but is not connected to the physical printer.
-3. The Linux VM transport is blocked at USB configuration, independently of protocol.
-4. The printer may have been in a hung state before power-cycle, but the physical feed path now works.
-5. The protocol is likely TSPL, but physical software-driven print is still not verified.
+1. The earlier Linux `can't set config #1, error -32` was most likely USB ownership/passthrough conflict with the Windows Proxmox VM.
+2. The printer hardware/feed path works after power-cycle.
+3. Linux raw `usblp` transport works when the Linux research VM exclusively owns the USB device.
+4. TSPL is physically confirmed for at least a small text payload.
+5. The Windows shared queue was not a reliable proof of physical printer ownership; it accepted/cleared jobs without output.
 
 ## External Review Questions
 
@@ -91,8 +99,8 @@ Protocol evidence remains strong but unverified by physical print:
 
 ## Recommended Next Steps
 
-1. Confirm the printer is assigned to exactly one host: the Linux research VM.
-2. Check whether Debian still sees `5958:0130` and whether `/dev/usb/lp0` appears after Windows VM shutdown/USB removal.
-3. If Debian owns the USB device and configures successfully, run exactly one Linux transport attempt.
-4. If Windows owns the device, run exactly one official-driver print and capture with USBPcap if it physically prints.
-5. If USB configuration still fails in Debian, focus on Proxmox passthrough/ownership before protocol work.
+1. Keep the printer assigned exclusively to the Linux research VM for now.
+2. Run the next serialized Linux print attempt with the existing 4x6 dimension payload.
+3. If the dimension payload prints correctly, continue toward image/raster 4x6 shipping-label pipeline.
+4. Document the ownership fix clearly for future users.
+5. Windows USBPcap capture is no longer required for first proof, but can still be useful for comparing Windows defaults later.

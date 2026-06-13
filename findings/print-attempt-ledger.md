@@ -191,12 +191,12 @@ Notes: Linux now sees Bus 009 Device 003, bConfigurationValue=1, Driver=usblp, a
 
 ```text
 ID: ATTEMPT-012
-Status: pending physical result
+Status: printed
 What is being tested: Linux raw usblp transport can produce physical output using an existing TSPL payload.
 Payload: Existing experiments/tspl-text.prn payload; no new protocol generation.
 Transport path: Debian VM 192.168.68.82 -> /dev/usb/lp0 -> printer.
 Single human action: Observe the physical printer only.
-Observed physical result: pending user report
+Observed physical result: printed text "ITPP130B TSPL"
 Artifacts: artifacts/raw/76-attempt-012-linux-usblp-print.txt
 Notes: This is the first Linux print attempt after /dev/usb/lp0 appeared. It uses an existing small TSPL text payload. The VM wrote 124 bytes to /dev/usb/lp0 successfully with no observed kernel error.
 ```

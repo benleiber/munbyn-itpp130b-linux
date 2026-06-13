@@ -24,6 +24,8 @@ Result: blue light, medium beep then short beep at power-on, normal FEED press w
 
 This means the printer is not currently in a total hardware/feed failure state. Root-cause priority moves to USB ownership and transport.
 
+The ownership/transport hypothesis was confirmed by later work: after the Windows Proxmox VM was shut down and the printer was removed from that VM's USB devices, Debian configured the printer, created `/dev/usb/lp0`, and successfully printed an existing TSPL text payload.
+
 ## Evidence Summary
 
 Observed device:
@@ -233,13 +235,13 @@ Do not send software print jobs during this test.
 Most likely current blocker:
 
 ```text
-Protocol or print command path, now that physical feed and Linux usblp transport are available
+Next-stage label generation correctness, after Linux usblp transport and TSPL text print were confirmed
 ```
 
 Secondary likely blocker:
 
 ```text
-Linux transport details or payload acceptance
+4x6 raster/layout correctness
 ```
 
 Temporarily deprioritized:
