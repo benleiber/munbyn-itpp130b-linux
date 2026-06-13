@@ -135,12 +135,12 @@ Notes: Get-WmiObject failed with Access is denied. This did not create a remote 
 
 ```text
 ID: ATTEMPT-008
-Status: pending physical result
+Status: did nothing
 What is being tested: Windows spooler RAW WritePrinter path to the shared Munbyn queue can produce physical output.
 Payload: Existing experiments/dimension-test-4x6.tspl payload, unchanged from ATTEMPT dimension test.
 Transport path: Win32 OpenPrinter/WritePrinter RAW -> \\192.168.68.67\Munbyn ITPP130 shared queue -> remote USB001 -> printer.
 Single human action: Observe the physical printer only.
-Observed physical result: pending user report
+Observed physical result: no print / did nothing
 Artifacts: artifacts/raw/70-attempt-008-writeprinter-raw-script.ps1, artifacts/raw/71-attempt-008-writeprinter-raw-status.txt, artifacts/raw/72-attempt-008-writeprinter-followup-status.txt
 Notes: This is not a new generated variant. WritePrinter reported writing all 3453 bytes. A local connection job appeared and later cleared. This is not success without physical output.
 ```
