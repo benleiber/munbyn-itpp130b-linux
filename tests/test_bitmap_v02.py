@@ -36,6 +36,12 @@ class BitmapV02Tests(unittest.TestCase):
         self.assertEqual((raster.width_dots, raster.height_dots), (812, 1218))
         self.assertEqual(raster.width_bytes, 102)
 
+    def test_printable_area_calibration_fixture_dimensions(self) -> None:
+        raster = raster_from_pbm_or_pgm(FIXTURES / "printable-area-calibration-4x6.pbm")
+        self.assertEqual((raster.width_dots, raster.height_dots), (812, 1218))
+        self.assertEqual(raster.width_bytes, 102)
+        self.assertGreater(sum(byte.bit_count() for byte in raster.data), 0)
+
     def test_png_fixture_conversion_through_optional_pillow(self) -> None:
         try:
             import PIL  # noqa: F401
