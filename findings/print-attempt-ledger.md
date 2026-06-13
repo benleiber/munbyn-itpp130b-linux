@@ -243,3 +243,17 @@ Physical result: not applicable; status is software-only.
 Artifacts: artifacts/raw/83-test-002-permission-fix.txt, artifacts/raw/84-test-002-status-after-lp-group.txt
 Notes: User ben is now a member of group lp in new sessions. This confirms TEST-002 passes once normal Linux device permissions are configured.
 ```
+
+## TEST-003
+
+```text
+ID: TEST-003
+Status: pass
+What is being tested: v0.1.0 CLI can send the known-good TSPL payload through Linux usblp.
+Exact command: munbyn-itpp130b send experiments/tspl-text.prn --device /dev/usb/lp0
+Software output:
+  sent 124 bytes to /dev/usb/lp0
+Physical result: printed
+Artifacts: artifacts/raw/85-test-003-send-known-good.txt
+Notes: This used the same known-good TSPL text payload previously printed by ATTEMPT-012. User confirmed physical printed output.
+```
